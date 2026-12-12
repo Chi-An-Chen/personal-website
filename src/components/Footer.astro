@@ -1,0 +1,5 @@
+---
+interface Props {home:boolean, zh:boolean, top:string}
+const {home,zh,top}=Astro.props
+---
+<footer class="site-footer section-shell"><span>© 2026 Chi-An Chen</span>{home&&<button class="replay-intro" type="button">{zh?'播放開場':'Play intro'} ↺</button>}<a href="#top">{top} ↑</a></footer>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chi-an-chen.github.io/personal-website/sitemap.xml

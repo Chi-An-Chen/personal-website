@@ -1,0 +1,23 @@
+---
+import {model,type Props} from '../routes'
+import Navigation from '../components/Navigation.astro'
+import Footer from '../components/Footer.astro'
+import Dialog from '../components/Dialog.astro'
+const {locale,page}=Astro.props
+const data=model(Astro.props,Astro.site!)
+const {c,head,opening,pageIntro,content,onward,contact,ui}=data
+const home=page==='home'
+---
+
+<html lang={c.lang} data-intro="skip">
+<head><Fragment set:html={head}/></head>
+<body data-locale={locale} data-page={page} data-copied={c.copied} data-copy-fail={c.copyFail}>
+<a class="skip-link" href="#main">{c.skip}</a>
+<div class="site-atmosphere" aria-hidden="true"><div class="atmosphere-field"></div><div class="atmosphere-orbit"></div><div class="atmosphere-grid"></div></div><div class="global-glow" aria-hidden="true"></div>
+{home&&<Fragment set:html={opening}/>}<div class="menu-scrim" aria-hidden="true"></div>
+<Navigation {data} {locale} {page}/>
+<main id="main" tabindex="-1"><Fragment set:html={pageIntro+content+(home?'':onward)+contact}/></main>
+<Footer {home} zh={locale==='zh'} top={c.top}/>
+{page==='work'&&<Dialog close={c.close}/>}<div id="toast" class="toast" role="status"></div>
+<script is:inline type="application/json" id="ui-data" set:html={ui}></script>
+</body></html>

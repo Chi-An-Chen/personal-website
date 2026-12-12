@@ -1,0 +1,17 @@
+---
+import type {Model,Props as Route} from '../routes'
+type Props=Route & {data:Model}
+const {locale:l,page:key,data:{nav,c,path,pagePath,brandMark,arrow,external}}=Astro.props
+---
+<header class="site-header">
+<a class="wordmark" href={path} aria-label="Chi-An Chen"><Fragment set:html={brandMark}/><span class="wordmark-name">Chi-An Chen</span></a>
+<nav class="desktop-nav" aria-label={l==='zh'?'主要導覽':'Main navigation'}>
+{nav.map(([id,label])=><a href={pagePath(id,l)} class={id==='resume'?'nav-resume':''} aria-current={key===id?'page':undefined}>{label}</a>)}
+</nav>
+<div class="nav-actions">
+<a class="language-link" href={pagePath(key,l==='zh'?'en':'zh')} lang={l==='zh'?'en':'zh-Hant'} aria-label={l==='zh'?'EN — Switch to English':'zh — 切換為繁體中文'}>{l==='zh'?'EN':'zh'}</a>
+<a href="#contact" class="nav-contact">{c.contact} <Fragment set:html={external}/></a>
+<button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-nav" aria-label={c.menu}><span></span><span></span></button></div>
+<nav id="mobile-nav" class="mobile-nav" aria-label={l==='zh'?'行動版導覽':'Mobile navigation'} hidden>
+{nav.map(([id,label],i)=><a href={pagePath(id,l)} class={id==='resume'?'nav-resume':''} aria-current={key===id?'page':undefined}><span>0{i+1}</span>{label}<Fragment set:html={arrow}/></a>)}
+<a href="#contact">{c.contact}<Fragment set:html={external}/></a></nav></header>

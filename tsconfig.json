@@ -1,11 +1,9 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [
-    ".astro/types.d.ts",
-    "**/*"
-  ],
+  "include": [".astro/types.d.ts", "**/*"],
   "exclude": [
     "dist",
+    "public/assets/vendor",
     "work",
     "reference_data",
     ".agents",

@@ -30,26 +30,16 @@ The primary purpose is to introduce the person, education, experience, and
 capabilities. Research and engineering work support this biography; public
 repositories do not determine what belongs on the site.
 
-The approved primary architecture is Home (/), Research (/research/),
-Experience (/experience/), and About (/about/), all using the editorial system.
-Keep static, noindex compatibility pages for /education/, /skills/, /honors/,
-and /certifications/ with readable links to their migrated sections. Preserve
-publication and role anchors. Home centers the person and selected work; GitHub
-is a secondary profile link, not the hero's organizing principle.
-
-Position the person as AI research & engineering, with agricultural VLM first,
-collaborative reasoning and verification second, and CV / engineering extensions.
-Speech research is excluded. The 2026-10-03 approved portfolio pass supersedes the Phase 1 visual freeze. The user subsequently restored the separate black Scroll down opening; the personal introduction stays light. Preserve factual records and stable anchors; the first-pass design and QA are recorded in docs/portfolio-review.md. The approved second pass is recorded in docs/accomplishment-review.md: Home summarizes research output, personal contributions, named team recognition, engineering delivery, and credentials; detailed interactive illustrations belong on Research and Experience. Website copy is maintained in English and Traditional Chinese; design explanations
-use Traditional Chinese. English remains the default at existing URLs; the four
-Chinese pages live under /zh/. Use shared page components and build-time translations,
-with no client language detection or runtime translation service. Missing Chinese
-translations must fail the build. Keep original publication, model, and credential
-names, stable anchors, and a single source for factual records.
-
+The current baseline is the bilingual Sites v25 portfolio migrated to Astro.
+Use README.md for the active routes, checks and content sources. Keep Home, Work,
+Experience, Achievements, About and Resume in both languages. Preserve stable
+anchors, compatibility links, English default and the /zh/ locale. Do not infer
+personal facts from repositories or add speech research. Earlier four-page design
+documents and motion specifications are historical.
 
 ## Primary Design Direction
 
-Use `docs/design-guidance.md` as the project design brief.
+Preserve the current visual design unless the user requests a change.
 The direction below is a starting preference, not a fixed visual specification.
 There is no required reference site, palette, font, layout, or section count.
 Choose an appropriate direction from the selected content and explain the choice.
@@ -123,47 +113,10 @@ Content itself should often become the layout.
 
 ## Motion
 
-Motion must be restrained and content-driven.
-
-The 2026-10-03 clarification preserves the original, normal-flow black Home
-opening: “From perception, to reasoning, to practice.” and a native Scroll down
-link. The personal introduction below stays light and concise. Never turn the
-biography into a black hero or remove the separate opening without a new request.
-Opening phrases may use a finite 2.4-second visible-time entrance: 1100ms duration,
-300/800/1300ms delays, 16px rise, and readable opacity .48 to 1. Start after fonts
-are ready and the tab is visible; pause in hidden tabs, resume without restarting,
-and settle on focus, anchors, navigation, reduced motion and print. No CSS-only
-starting-style entrance may consume this sequence in a background tab. No-JS and
-unsupported browsers show the final statement immediately. Never block navigation
-or auto-enter on a timer. Keep the original single downward gesture enhancement,
-oversized-text fallback, native scrolling, optional per-tab first-entry check,
-revisit/reload/history skip, and removal of the offscreen spent opening without
-shifting visible content. Internal Home links retain #site-header.
-
-Three native radio-controlled concept illustrations on Research (VLM, reasoning) and Experience (retrieval) explain selected work through
-interruptible CSS transitions. They must work with keyboard, touch, reduced motion
-and no JavaScript. Label them as conceptual; never imply measured model outputs
-or unpublished performance.
-
-Primary pages may opt selected heading clusters and concept figures into the
-shared `MotionRuntime.astro` / `src/scripts/motion.ts` enhancement. HTML and base
-CSS must remain visible. Start finite, reveal-once animations only on entry;
-never introduce an unrevealed hidden state for ordinary body copy, records, or
-page content, scroll-dependent scaling, scrubbed text, parallax, or pinned
-content. Page-content transitions remain prohibited. The main-navigation active
-pill is the sole animated cross-document View Transition element. Static named
-navigation-label snapshots may keep text above the transition overlay; they
-must not move or fade. The page/root content must not fade, slide, morph, or
-otherwise animate between routes. Ordinary body copy and records remain stable. Settle motion on focus, anchors, history restoration,
-reduced motion, and print. Keep CSS figure inspection available without JS.
-
-Research alone enhances its existing native theme index with desktop sticky
-orientation, contained by the three themes. Mobile, short viewports, and no-JS
-use the normal-flow index. Preserve native links, focus and details/summary.
-No animation dependencies, continuous scroll handlers, or permanent will-change.
-Keep the combined head check and shared runtime below 4 KiB gzip, shared motion CSS and added Home CSS each below 3 KiB gzip, and their combined source below 4 KiB gzip; validate
-the exact runtime/keyframes in the build check. Compatibility pages and 404 stay
-script-free. See `docs/portfolio-review.md` for current implementation and QA; `docs/motion-identity-review.md` is historical.
+Keep the existing opening, replay, WebGL fallback, reduced-motion support,
+navigation, project dialogs, focus restoration and filter history. Preserve
+the CSS and module loading order. Check both languages at mobile and desktop
+sizes. Run the checks documented in README.md.
 
 ## Technical Direction
 
@@ -236,14 +189,15 @@ package-manager lockfiles, project rules, and concise design documentation.
 Project-local skill definitions and `skills-lock.json` may be tracked to retain
 the design workflow; they must not be required by the website build.
 
-Keep `reference_data/`, PDFs, local scratch work, credentials, dependencies,
+Only the two curated public résumé PDFs under public/assets/resume are approved.
+Keep `reference_data/`, all other PDFs, local scratch work, credentials, dependencies,
 and build output out of Git using `.gitignore`. Ignoring a file does not remove
 an already tracked file: inspect the index before claiming it is excluded.
 Do not delete local references as part of this policy or publish them elsewhere.
 
 ## Workflow
 
-Continue from the approved 2026-10-03 portfolio direction. Earlier aesthetic decisions are historical; preserve factual and technical constraints.
+Continue from the migrated Sites v25 portfolio. Earlier aesthetic decisions are historical; preserve factual and technical constraints.
 
 For any future substantial visual changes:
 
