@@ -36,3 +36,6 @@ pnpm-debug.log*
 # Local browser validation artifacts
 /.playwright-cli/
 /output/playwright/
+
+!/public/assets/resume/chi-an-chen-en.pdf
+!/public/assets/resume/chi-an-chen-zh.pdf
