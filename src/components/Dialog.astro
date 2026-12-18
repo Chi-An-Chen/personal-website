@@ -1,4 +1,22 @@
 ---
-interface Props { close:string }
+interface Props { close: string; zh: boolean }
+const { close, zh } = Astro.props
+const other = import.meta.env.BASE_URL.replace(/\/?$/, "/") + (zh ? "work/" : "zh/work/")
 ---
-<dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-ambience" aria-hidden="true"><div class="dialog-glow"></div></div><div class="dialog-topbar"><div class="reading-progress" aria-hidden="true"><span></span></div><span>SELECTED WORK</span><button class="dialog-close" type="button" aria-label={Astro.props.close}>×</button></div><div class="dialog-content"></div></dialog>
+<dialog id="project-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-glow" aria-hidden="true"></div>
+  <div class="dialog-topbar">
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+    <button class="dialog-close" type="button">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20 12H4M11 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      {zh ? "全部專案" : "All projects"}
+      <span class="sr-only">{zh ? "，" : ", "}{close}</span>
+    </button>
+    <a class="dialog-language" href={other} lang={zh ? "en" : "zh-Hant"} aria-label={zh ? "EN — Switch to English" : "繁中 — 切換為繁體中文"}>
+      {zh ? "EN" : "繁中"}
+    </a>
+  </div>
+  <div class="dialog-content"></div>
+</dialog>

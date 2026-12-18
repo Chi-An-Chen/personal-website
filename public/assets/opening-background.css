@@ -1,15 +1,150 @@
+/* The opening shares the name's baseline dot, then clears the document entirely. */
+[data-intro="show"] { overflow: hidden; overscroll-behavior: none; }
+[data-intro="show"] body { height: 100svh; overflow: hidden; overscroll-behavior: none; }
+.opening, .curtain-edge, .flying-period { display: none; }
+[data-intro="show"] .opening {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  color: #f5f7ff;
+  background: #060b1b;
+  cursor: pointer;
+  user-select: none;
+  touch-action: pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-intro="show"] :is(.site-header, main, .site-footer) { pointer-events: none; }
+[data-intro="show"] .global-glow { visibility: hidden; }
+.opening-background, .curtain-pleats, .curtain-edge { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .opening-background {
+  background:
+    linear-gradient(to bottom,#04071c90,transparent 30% 66%,#04071cf0),
+    repeating-linear-gradient(to right,#769eff15 0,#769eff04 .2%,#0508272e 6.6%,#010a222e 6.6667%),
+    radial-gradient(ellipse 58% 64% at 20% 67%,#3857b879,transparent),
+    radial-gradient(ellipse 65% 70% at 81% 38%,#385ebb99,transparent),
+    radial-gradient(ellipse 58% 52% at 85% 74%,#ad46785c,transparent),#060b1b;
+}
+.opening-background.fallback::before {
+  content: "";
   position: absolute;
   inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  overflow: hidden;
-  background: var(--paper);
+  background: radial-gradient(ellipse 22% 70% at 50% 42%, #7faeff40,transparent);
+  animation: drift 10s ease-in-out infinite alternate;
 }
-
-.opening-background canvas {
-  display: block;
+@keyframes drift { from { transform: translateX(-28%); } to { transform: translateX(35%); } }
+.curtain-wave {
+  position: absolute;
+  left: 0;
+  top: 66.7%;
+  transform: translateY(-50%);
   width: 100%;
-  height: 100%;
-  visibility: hidden;
+  height: min(312px,34svh);
+}
+.opening-top {
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+  line-height: 1.2;
+}
+.signature { display: flex; align-items: center; gap: clamp(14px,1.8vw,26px); }
+.signature span { font-weight: 600; font-size: clamp(1.09rem,1.47vw,1.4rem); letter-spacing: -.03em; }
+.opening-skip { font-size: 1.075rem; font-weight: 400; color: #e0e8fc; }
+.opening-skip svg { width: 1.45em; height: 1.45em; margin-right: -.3em; }
+.question {
+  position: absolute;
+  left: 50%;
+  top: 39.7%;
+  width: max-content;
+  transform: translate(-50%,-50%);
+  font: 400 min(7.3vw,12svh,134px)/1.07 var(--serif);
+  letter-spacing: -.041em;
+  text-align: center;
+  color: #f6f7ff;
+}
+.question em { color: #c1d8ff; }
+.question:lang(zh) { font: 500 min(7.2vw,10.55svh,115px)/1.22 var(--sans); letter-spacing: -.015em; }
+.period, .flying-period {
+  width: .108em;
+  height: .108em;
+  display: inline-block;
+  color: transparent;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(140deg,#f3faff,#acdaff 53%,#6eb3ff);
+  box-shadow: 0 0 .17em .025em #71b4ff9e,0 0 .38em .06em #70afff38;
+}
+.period { margin-left: .048em; animation: breathe 3.4s ease-in-out infinite alternate; }
+.period:lang(zh) { width: .165em; height: .165em; margin-left: .06em; }
+@keyframes breathe { to { filter: brightness(1.16); transform: scale(1.09); } }
+.opening-enter {
+  display: flex;
+  position: absolute;
+  bottom: clamp(30px,4.95svh,60px);
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  flex-direction: column;
+  gap: clamp(16px,2.5svh,24px);
+  white-space: nowrap;
+  font-size: 1.08rem;
+  line-height: 1.2;
+  color: #d7e1f5;
+}
+.enter-arrow {
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+}
+.enter-arrow svg { width: 31px; height: 31px; transform: rotate(90deg); animation: dip 2.4s ease-in-out alternate infinite; }
+.enter-arrow path { stroke-width: 1.25; }
+@keyframes dip { 0% { translate: 0 -2px; } 100% { translate: 0 3px; } }
+.opening-enter:hover .enter-arrow { transform: translateY(3px); }
+[data-intro="show"] .hyphen-knob { opacity: 0; }
+.curtain-edge, .flying-period { display: none; position: fixed; z-index: 61; pointer-events: none; }
+.is-lifting :is(.curtain-edge,.flying-period) { display: block; }
+.is-lifting .period { visibility: hidden; }
+.is-lifting .flying-period { top: 0; left: 0; width: 1px; height: 1px; font-size: 1px; transform-origin: top left; }
+.is-lifting .site-header, .is-lifting .hero-main, .is-lifting .hero-foot, .is-lifting .hero-wave { will-change: opacity; }
+@media (max-width: 800px) {
+  .signature span { font-size: 1.095rem; }
+  .opening-skip { font-size: .92rem; }
+  .question { font-size: min(10vw,11svh); }
+  .question:lang(zh) { font-size: min(9.6vw,10svh); }
+  .opening-enter { bottom: clamp(24px,5.05svh,52px); font-size: .96rem; }
+  .enter-arrow { width: 47px; height: 47px; }
+  .enter-arrow svg { width: 26px; }
+}
+@media (max-width: 600px) {
+  .question { top: 37.95%; font-size: min(13.08vw,7.2svh); }
+  .question em::before { content: "\a"; white-space: pre; }
+  .question:lang(zh) { top: 39.4%; font-size: min(10.8vw,7.5svh); }
+  .curtain-wave { top: 60.5%; height: min(214px,26svh); }
+}
+@media (max-width: 315px) {
+  .opening-top .brand-mark { width: 36px; }
+  .signature { gap: .48rem; }
+  .signature span { font-size: .93rem; }
+  .opening-skip { font-size: .83rem; }
+}
+@media (min-width: 601px) and (max-height: 860px) {
+  .curtain-wave { top: 62%; height: 30svh; }
+}
+@media (max-height: 640px) and (min-width: 601px), (max-height: 505px) {
+  .opening-top { height: 19svh; }
+  .opening-top .brand-mark { width: 38px; }
+  .signature span { font-size: 1rem; }
+  .opening-skip { font-size: .92rem; }
+  .question, .question:lang(zh) { top: 38%; font-size: min(8.4vw,10svh); }
+  .question em::before { content: none; }
+  .curtain-wave { top: 60%; height: 23svh; }
+  .opening-enter { bottom: 4.2svh; gap: 5px; font-size: .88rem; }
+  .enter-arrow { width: 40px; height: 40px; }
+  .enter-arrow svg { width: 22px; }
 }

@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T16:56:39.801Z",
+  "title": "Design System: Chi-An Chen",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Ice blue",
+        "canonical": "#8cbbff",
+        "tonalRamp": [
+          "oklch(15% 0.0439 257.6)",
+          "oklch(26% 0.0714 257.6)",
+          "oklch(38% 0.0967 257.6)",
+          "oklch(49% 0.1098 257.6)",
+          "oklch(61% 0.1098 257.6)",
+          "oklch(72% 0.0923 257.6)",
+          "oklch(84% 0.0681 257.6)",
+          "oklch(95% 0.0264 257.6)"
+        ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Copper",
+        "canonical": "#ffad74",
+        "tonalRamp": [
+          "oklch(15% 0.0484 55.0)",
+          "oklch(26% 0.0786 55.0)",
+          "oklch(38% 0.1064 55.0)",
+          "oklch(49% 0.1209 55.0)",
+          "oklch(61% 0.1209 55.0)",
+          "oklch(72% 0.1016 55.0)",
+          "oklch(84% 0.0750 55.0)",
+          "oklch(95% 0.0290 55.0)"
+        ]
+      },
+      "course": {
+        "role": "secondary",
+        "displayName": "Lavender",
+        "canonical": "#c3b8ff",
+        "tonalRamp": [
+          "oklch(15% 0.0398 291.1)",
+          "oklch(26% 0.0646 291.1)",
+          "oklch(38% 0.0875 291.1)",
+          "oklch(49% 0.0994 291.1)",
+          "oklch(61% 0.0994 291.1)",
+          "oklch(72% 0.0835 291.1)",
+          "oklch(84% 0.0616 291.1)",
+          "oklch(95% 0.0239 291.1)"
+        ]
+      },
+      "copied": {
+        "role": "secondary",
+        "displayName": "Mint",
+        "canonical": "#b7f3e3",
+        "tonalRamp": [
+          "oklch(15% 0.0258 176.6)",
+          "oklch(26% 0.0419 176.6)",
+          "oklch(38% 0.0567 176.6)",
+          "oklch(49% 0.0644 176.6)",
+          "oklch(61% 0.0644 176.6)",
+          "oklch(72% 0.0541 176.6)",
+          "oklch(84% 0.0399 176.6)",
+          "oklch(95% 0.0155 176.6)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Midnight",
+        "canonical": "#070f21",
+        "tonalRamp": [
+          "oklch(15% 0.0159 264.0)",
+          "oklch(26% 0.0258 264.0)",
+          "oklch(38% 0.0350 264.0)",
+          "oklch(49% 0.0397 264.0)",
+          "oklch(61% 0.0397 264.0)",
+          "oklch(72% 0.0334 264.0)",
+          "oklch(84% 0.0246 264.0)",
+          "oklch(95% 0.0095 264.0)"
+        ]
+      },
+      "poster": {
+        "role": "neutral",
+        "displayName": "Research poster",
+        "canonical": "#060d1d",
+        "tonalRamp": [
+          "oklch(15% 0.0144 263.7)",
+          "oklch(26% 0.0234 263.7)",
+          "oklch(38% 0.0317 263.7)",
+          "oklch(49% 0.0360 263.7)",
+          "oklch(61% 0.0360 263.7)",
+          "oklch(72% 0.0302 263.7)",
+          "oklch(84% 0.0223 263.7)",
+          "oklch(95% 0.0086 263.7)"
+        ]
+      },
+      "curtain": {
+        "role": "neutral",
+        "displayName": "Curtain blue",
+        "canonical": "#060b1b",
+        "tonalRamp": [
+          "oklch(15% 0.0142 267.6)",
+          "oklch(26% 0.0230 267.6)",
+          "oklch(38% 0.0312 267.6)",
+          "oklch(49% 0.0355 267.6)",
+          "oklch(61% 0.0355 267.6)",
+          "oklch(72% 0.0298 267.6)",
+          "oklch(84% 0.0220 267.6)",
+          "oklch(95% 0.0085 267.6)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ice white",
+        "canonical": "#f2f6ff",
+        "tonalRamp": [
+          "oklch(15% 0.0051 266.7)",
+          "oklch(26% 0.0083 266.7)",
+          "oklch(38% 0.0112 266.7)",
+          "oklch(49% 0.0128 266.7)",
+          "oklch(61% 0.0128 266.7)",
+          "oklch(72% 0.0107 266.7)",
+          "oklch(84% 0.0079 266.7)",
+          "oklch(95% 0.0031 266.7)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Blue gray",
+        "canonical": "#b1bfd6",
+        "tonalRamp": [
+          "oklch(15% 0.0144 260.4)",
+          "oklch(26% 0.0235 260.4)",
+          "oklch(38% 0.0318 260.4)",
+          "oklch(49% 0.0361 260.4)",
+          "oklch(61% 0.0361 260.4)",
+          "oklch(72% 0.0303 260.4)",
+          "oklch(84% 0.0224 260.4)",
+          "oklch(95% 0.0087 260.4)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Blue hairline",
+        "canonical": "#c6deff26",
+        "tonalRamp": [
+          "oklch(15% 0.0209 256.4)",
+          "oklch(26% 0.0340 256.4)",
+          "oklch(38% 0.0461 256.4)",
+          "oklch(49% 0.0524 256.4)",
+          "oklch(61% 0.0524 256.4)",
+          "oklch(72% 0.0440 256.4)",
+          "oklch(84% 0.0325 256.4)",
+          "oklch(95% 0.0126 256.4)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Blue surface",
+        "canonical": "#111e35",
+        "tonalRamp": [
+          "oklch(15% 0.0193 261.1)",
+          "oklch(26% 0.0313 261.1)",
+          "oklch(38% 0.0424 261.1)",
+          "oklch(49% 0.0482 261.1)",
+          "oklch(61% 0.0482 261.1)",
+          "oklch(72% 0.0405 261.1)",
+          "oklch(84% 0.0299 261.1)",
+          "oklch(95% 0.0116 261.1)"
+        ]
+      },
+      "engineering-paper": {
+        "role": "neutral",
+        "displayName": "Warm midnight",
+        "canonical": "#170d0d",
+        "tonalRamp": [
+          "oklch(15% 0.0069 19.0)",
+          "oklch(26% 0.0113 19.0)",
+          "oklch(38% 0.0153 19.0)",
+          "oklch(49% 0.0174 19.0)",
+          "oklch(61% 0.0174 19.0)",
+          "oklch(72% 0.0146 19.0)",
+          "oklch(84% 0.0108 19.0)",
+          "oklch(95% 0.0042 19.0)"
+        ]
+      },
+      "engineering-ink": {
+        "role": "neutral",
+        "displayName": "Warm white",
+        "canonical": "#fff5eb",
+        "tonalRamp": [
+          "oklch(15% 0.0068 67.6)",
+          "oklch(26% 0.0111 67.6)",
+          "oklch(38% 0.0150 67.6)",
+          "oklch(49% 0.0171 67.6)",
+          "oklch(61% 0.0171 67.6)",
+          "oklch(72% 0.0144 67.6)",
+          "oklch(84% 0.0106 67.6)",
+          "oklch(95% 0.0041 67.6)"
+        ]
+      },
+      "engineering-muted": {
+        "role": "neutral",
+        "displayName": "Sand",
+        "canonical": "#d1bba9",
+        "tonalRamp": [
+          "oklch(15% 0.0141 61.6)",
+          "oklch(26% 0.0230 61.6)",
+          "oklch(38% 0.0311 61.6)",
+          "oklch(49% 0.0353 61.6)",
+          "oklch(61% 0.0353 61.6)",
+          "oklch(72% 0.0297 61.6)",
+          "oklch(84% 0.0219 61.6)",
+          "oklch(95% 0.0085 61.6)"
+        ]
+      },
+      "engineering-line": {
+        "role": "neutral",
+        "displayName": "Copper hairline",
+        "canonical": "#ffe1c726",
+        "tonalRamp": [
+          "oklch(15% 0.0191 63.1)",
+          "oklch(26% 0.0311 63.1)",
+          "oklch(38% 0.0421 63.1)",
+          "oklch(49% 0.0478 63.1)",
+          "oklch(61% 0.0478 63.1)",
+          "oklch(72% 0.0402 63.1)",
+          "oklch(84% 0.0297 63.1)",
+          "oklch(95% 0.0115 63.1)"
+        ]
+      },
+      "engineering-surface": {
+        "role": "neutral",
+        "displayName": "Warm surface",
+        "canonical": "#281816",
+        "tonalRamp": [
+          "oklch(15% 0.0105 27.2)",
+          "oklch(26% 0.0171 27.2)",
+          "oklch(38% 0.0232 27.2)",
+          "oklch(49% 0.0264 27.2)",
+          "oklch(61% 0.0264 27.2)",
+          "oklch(72% 0.0221 27.2)",
+          "oklch(84% 0.0163 27.2)",
+          "oklch(95% 0.0063 27.2)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Name",
+        "purpose": "The Roman name on the English desktop poster."
+      },
+      "question": {
+        "displayName": "Opening question",
+        "purpose": "The introductory line in English, with italic emphasis."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Default English page and section headings."
+      },
+      "headline-zh": {
+        "displayName": "Traditional Chinese headline",
+        "purpose": "Default page and section headings in Traditional Chinese."
+      },
+      "project-name": {
+        "displayName": "Project name",
+        "purpose": "The main link in each row of the Work index."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default English reading text."
+      },
+      "body-zh": {
+        "displayName": "Traditional Chinese body",
+        "purpose": "Extra space between lines for Traditional Chinese text."
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Links in the wide English navigation bar."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass",
+        "value": "inset 0 1px #ffffff21,inset 0 -1px #ffffff12,0 3px 14px #02061b2b",
+        "purpose": "Reflective edges and a shallow shadow on glass controls."
+      },
+      {
+        "name": "glass-hover",
+        "value": "inset 0 1px #ffffff61,inset 0 -2px 14px #bcdcff29,0 6px 32px #01041f40",
+        "purpose": "Lift on buttons, the menu control and the entry arrow."
+      },
+      {
+        "name": "period",
+        "value": "0 0 .17em .025em #71b4ff9e,0 0 .38em .06em #70afff38",
+        "purpose": "Light around the punctuation on the curtain."
+      },
+      {
+        "name": "timeline",
+        "value": "0 0 10px 3px #75adff91",
+        "purpose": "The moving reading position on Experience."
+      },
+      {
+        "name": "toast",
+        "value": "0 8px 32px #02071966",
+        "purpose": "Temporary feedback when a citation needs manual copying."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Movement of controls, labels, disclosures and study traces."
+      },
+      {
+        "name": "curtain",
+        "value": "1120ms",
+        "purpose": "Lift the hem and dock the period in the measured switch position."
+      },
+      {
+        "name": "switch",
+        "value": "300ms–575ms",
+        "purpose": "Add 275ms times the remaining fraction of the track to the 300ms base."
+      },
+      {
+        "name": "profile",
+        "value": "450ms",
+        "purpose": "Reveal the selected focus with a 10px rise."
+      },
+      {
+        "name": "study-selection",
+        "value": "420ms",
+        "purpose": "Slide the radio highlight to the selected label."
+      },
+      {
+        "name": "study-trace",
+        "value": "820ms",
+        "purpose": "Draw the active example with 65ms between successive paths."
+      },
+      {
+        "name": "disclosure-open",
+        "value": "320ms",
+        "purpose": "Expand a role or credential group."
+      },
+      {
+        "name": "disclosure-close",
+        "value": "180ms",
+        "purpose": "Collapse a role or credential group."
+      },
+      {
+        "name": "award-unfurl",
+        "value": "930ms",
+        "purpose": "Open a ribbon as its row comes into view."
+      },
+      {
+        "name": "portrait-wipe",
+        "value": "950ms",
+        "purpose": "Reveal the existing portrait through a vertical crop."
+      },
+      {
+        "name": "quote-ascent",
+        "value": "8s",
+        "purpose": "Move the point along the quotation arc while visible and playing."
+      },
+      {
+        "name": "citation-feedback",
+        "value": "1800ms",
+        "purpose": "Keep the copy confirmation in the control before restoring its label."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-navigation",
+        "value": "1100px"
+      },
+      {
+        "name": "narrow-poster",
+        "value": "1050px"
+      },
+      {
+        "name": "compact-awards",
+        "value": "960px"
+      },
+      {
+        "name": "single-column-reading",
+        "value": "850px"
+      },
+      {
+        "name": "menu-and-single-column-study",
+        "value": "800px"
+      },
+      {
+        "name": "stacked-publications",
+        "value": "720px"
+      },
+      {
+        "name": "stacked-english-name",
+        "value": "600px"
+      },
+      {
+        "name": "compact-footer",
+        "value": "520px"
+      },
+      {
+        "name": "narrow-study",
+        "value": "480px"
+      },
+      {
+        "name": "wrap-project-filters",
+        "value": "385px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "CA signature",
+      "kind": "nav",
+      "refersTo": "signature",
+      "description": "Return home from the continuous CA stroke.",
+      "html": "<a class=\"ds-home\" href=\"#top\" aria-label=\"Chi-An Chen · Home\"><svg class=\"ds-brand-mark\" viewBox=\"0 0 51 30\" aria-hidden=\"true\" focusable=\"false\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M23.4 5.2C16.5-1.6 2.5 1.4 2.5 14.7C2.5 26 13.6 30 21.8 25.6C28.3 22.2 29.2 10.6 35.8 2.1L48.3 27.1\"/><path class=\"ds-brand-crossbar\" d=\"M24 16.4h15\" stroke=\"#8cbbff\"/></g></svg></a>",
+      "css": ".ds-home{box-sizing:border-box;cursor:pointer;color:var(--ink, #f2f6ff);font:500 1rem/1.55 var(--sans, \"Helvetica Neue\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, \"PingFang TC\", \"Microsoft JhengHei\", sans-serif);letter-spacing:-.012em;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.ds-brand-mark{width:54px;overflow:visible}.ds-brand-crossbar{stroke:var(--accent, #8cbbff);transform-origin:center;transition:transform .5s var(--ease, cubic-bezier(.22,1,.36,1))}.ds-home:is(:hover,:focus-visible,:active) .ds-brand-crossbar{transform:translateX(-5px) scaleX(1.4)}.ds-home:focus-visible {outline:2px solid var(--accent, #8cbbff);outline-offset:5px;}"
+    },
+    {
+      "name": "Desktop navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Mark the current section with a short underline.",
+      "html": "<nav class=\"ds-nav ds-glass\" aria-label=\"Main navigation\"><a href=\"#work\" aria-current=\"page\">Work</a><a href=\"#experience\">Experience</a><a href=\"#achievements\">Achievements</a><a href=\"#about\">About</a></nav>",
+      "css": ".ds-glass{position:relative;isolation:isolate;box-sizing:border-box;--ds-tint:#1320358a;background:radial-gradient(ellipse 66% 160% at 0% 0%, #e1f6ff1c, transparent 48%), linear-gradient(165deg,#f5faff06 18%,#e9f3ff12 49%,#cce0ff0d 80%,#dcf8ff19), var(--ds-tint);color:var(--ink, #f2f6ff);border:1px solid #d0ebff38;box-shadow:inset 0 1px #ffffff21,inset 0 -1px #ffffff12,0 3px 14px #02061b2b;backdrop-filter:saturate(140%) blur(20px);-webkit-backdrop-filter:saturate(140%) blur(20px)}.ds-glass::before{content:\"\";position:absolute;pointer-events:none;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(126deg,#e9fcffa6 0%, #b4ceff20 19%, #f0f8ff05 44%, #effaff42 62%, #e2f8ff63 93%, #ffffff12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){.ds-glass{background:var(--surface,#111e35);border-color:var(--muted, #b1bfd6);backdrop-filter:none;-webkit-backdrop-filter:none}.ds-glass::before{display:none}}.ds-nav{--ds-tint:#1a2229aa;display:inline-flex;flex-wrap:wrap;max-width:100%;padding:4px 11px;min-height:57px;border-radius:32px}.ds-nav a{box-sizing:border-box;cursor:pointer;color:var(--ink, #f2f6ff);font:500 1rem/1.55 var(--sans, \"Helvetica Neue\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, \"PingFang TC\", \"Microsoft JhengHei\", sans-serif);letter-spacing:-.012em;text-decoration:none;position:relative;display:grid;place-items:center;padding:0 clamp(12px,1.82vw,28px);min-height:47px;font-size:1.025rem;letter-spacing:-.025em;border-radius:30px;transition:color .23s,background .25s}.ds-nav a:is(:hover,:focus-visible,:active){background-color:#f3faff0e}.ds-nav a[aria-current]{color:var(--accent, #8cbbff)}.ds-nav a[aria-current]::after{content:\"\";position:absolute;bottom:4px;width:16px;height:2px;border-radius:3px;background:var(--accent, #8cbbff)}.ds-nav a:focus-visible {outline:2px solid var(--accent, #8cbbff);outline-offset:5px;}"
+    },
+    {
+      "name": "Enter the poster",
+      "kind": "button",
+      "refersTo": "button-enter",
+      "description": "The down arrow invites a click or scroll on the opening curtain.",
+      "html": "<a class=\"ds-entry\" href=\"#top\"><span class=\"ds-glass ds-enter\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Click or scroll to enter</a>",
+      "css": ".ds-glass{position:relative;isolation:isolate;box-sizing:border-box;--ds-tint:#1320358a;background:radial-gradient(ellipse 66% 160% at 0% 0%, #e1f6ff1c, transparent 48%), linear-gradient(165deg,#f5faff06 18%,#e9f3ff12 49%,#cce0ff0d 80%,#dcf8ff19), var(--ds-tint);color:var(--ink, #f2f6ff);border:1px solid #d0ebff38;box-shadow:inset 0 1px #ffffff21,inset 0 -1px #ffffff12,0 3px 14px #02061b2b;backdrop-filter:saturate(140%) blur(20px);-webkit-backdrop-filter:saturate(140%) blur(20px)}.ds-glass::before{content:\"\";position:absolute;pointer-events:none;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(126deg,#e9fcffa6 0%, #b4ceff20 19%, #f0f8ff05 44%, #effaff42 62%, #e2f8ff63 93%, #ffffff12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){.ds-glass{background:var(--surface,#111e35);border-color:var(--muted, #b1bfd6);backdrop-filter:none;-webkit-backdrop-filter:none}.ds-glass::before{display:none}}.ds-entry{box-sizing:border-box;cursor:pointer;color:var(--ink, #f2f6ff);font:500 1rem/1.55 var(--sans, \"Helvetica Neue\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, \"PingFang TC\", \"Microsoft JhengHei\", sans-serif);letter-spacing:-.012em;text-decoration:none;display:inline-flex;align-items:center;flex-direction:column;gap:16px;font-size:1.08rem;font-weight:400;color:#d7e1f5}.ds-enter{--ds-tint:#192733b8;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;transition:transform .43s var(--ease, cubic-bezier(.22,1,.36,1))}.ds-enter svg{width:31px;transform:rotate(90deg)}.ds-entry:hover .ds-enter{transform:translateY(3px);box-shadow:inset 0 1px #ffffff61,inset 0 -2px 14px #bcdcff29,0 6px 32px #01041f40}.ds-entry:active .ds-enter{transform:scale(.94)}.ds-entry:focus-visible {outline:2px solid var(--accent, #8cbbff);outline-offset:5px;}"
+    },
+    {
+      "name": "Hyphen switch",
+      "kind": "custom",
+      "refersTo": "hyphen-switch",
+      "description": "The point between Chi and An selects the work shown first.",
+      "html": "<label class=\"ds-given\">Chi<input class=\"ds-switch\" type=\"checkbox\" role=\"switch\" aria-label=\"Engineering mode\"><span class=\"ds-track\"><span class=\"ds-rail\"></span></span>An</label>",
+      "css": ".ds-given{display:inline-flex;position:relative;align-items:center;gap:.086em;color:var(--ink, #f2f6ff);font:400 min(21vw,112px)/.94 var(--serif, Baskerville, \"Baskerville Old Face\", Baskervville, \"Times New Roman\", serif);letter-spacing:-.039em;cursor:pointer}.ds-switch{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.ds-track{--ds-hot:#6ed4ff;--ds-rim:#4984ff;--ds-shadow:#0f2da1;--ds-shine:#356fff;--ds-marker:22%;width:.66em;min-width:44px;height:max(46px,.34em);margin-top:.12em;display:flex;align-items:center;justify-content:center;border-radius:999px;transition:transform .5s var(--ease, cubic-bezier(.22,1,.36,1))}.ds-switch:checked+.ds-track{--ds-hot:#ffbe68;--ds-rim:#ff5f27;--ds-shadow:#af2a13;--ds-shine:#ff6026;--ds-marker:78%}.ds-rail{width:100%;position:relative;height:.22em;border-radius:999px;background:radial-gradient(ellipse 46% 138% at var(--ds-marker) 4%,color-mix(in srgb,var(--ds-hot) 80%, transparent),transparent), radial-gradient(ellipse 48% 42% at 78% 98%,#ffffffb6,transparent), linear-gradient(95deg, transparent,#ffffff22 47%,transparent 73%), linear-gradient(176deg,var(--ds-hot),var(--ds-rim) 18%,var(--ds-shadow) 53%,var(--ds-rim) 77%,var(--ds-hot) 96%,var(--ds-rim));box-shadow:inset 0 0 0 1px #f2faffbd, inset 0 -1.5px 2px #ffffff82, inset 0 2px 5px #ffffff4d, 0 0 .34em .045em color-mix(in srgb,var(--ds-shine) 41%, transparent)}.ds-rail::after{content:\"\";position:absolute;top:50%;left:var(--ds-marker);transform:translate(-50%,-50%);height:71%;aspect-ratio:1;background:#fff;border-radius:50%;box-shadow:0 0 .06em #fff8;transition:left .575s ease-in-out}.ds-given:hover .ds-track,.ds-switch:focus-visible+.ds-track{transform:scale(1.055)}.ds-switch:focus-visible+.ds-track{outline:2px solid var(--accent, #8cbbff);outline-offset:5px}.ds-given:active .ds-track{transform:scale(1.11,1.03)}"
+    },
+    {
+      "name": "Study comparison",
+      "kind": "custom",
+      "refersTo": "study-switch",
+      "description": "Choose an example with a native radio group.",
+      "html": "<fieldset class=\"ds-study\"><legend>Check a sum</legend><div class=\"ds-segments ds-glass\"><input type=\"radio\" id=\"ds-first\" name=\"ds-sum\"><label for=\"ds-first\">First answer</label><input type=\"radio\" id=\"ds-verify\" name=\"ds-sum\" checked><label for=\"ds-verify\">Verify</label><span class=\"ds-highlight\" aria-hidden=\"true\"></span></div></fieldset>",
+      "css": ".ds-glass{position:relative;isolation:isolate;box-sizing:border-box;--ds-tint:#1320358a;background:radial-gradient(ellipse 66% 160% at 0% 0%, #e1f6ff1c, transparent 48%), linear-gradient(165deg,#f5faff06 18%,#e9f3ff12 49%,#cce0ff0d 80%,#dcf8ff19), var(--ds-tint);color:var(--ink, #f2f6ff);border:1px solid #d0ebff38;box-shadow:inset 0 1px #ffffff21,inset 0 -1px #ffffff12,0 3px 14px #02061b2b;backdrop-filter:saturate(140%) blur(20px);-webkit-backdrop-filter:saturate(140%) blur(20px)}.ds-glass::before{content:\"\";position:absolute;pointer-events:none;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(126deg,#e9fcffa6 0%, #b4ceff20 19%, #f0f8ff05 44%, #effaff42 62%, #e2f8ff63 93%, #ffffff12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){.ds-glass{background:var(--surface,#111e35);border-color:var(--muted, #b1bfd6);backdrop-filter:none;-webkit-backdrop-filter:none}.ds-glass::before{display:none}}.ds-study{margin:0;padding:0;border:0;min-width:0;width:min(100%,24rem);font:400 1rem/1.3 var(--sans, \"Helvetica Neue\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, \"PingFang TC\", \"Microsoft JhengHei\", sans-serif)}.ds-study legend{padding:0;margin-bottom:1.25rem;font-weight:550;font-size:1.125rem;color:var(--accent, #8cbbff)}.ds-segments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:100px;padding:4px}.ds-segments input{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}.ds-segments label{position:relative;z-index:1;display:grid;place-items:center;text-align:center;color:var(--muted, #b1bfd6);padding:.45rem .25rem;min-height:46px;box-sizing:border-box;border-radius:inherit;cursor:pointer;transition:color .28s,scale .35s var(--ease, cubic-bezier(.22,1,.36,1))}.ds-segments label:hover{color:var(--ink, #f2f6ff)}.ds-segments label:active{scale:.95}.ds-segments input:checked+label{color:var(--accent, #8cbbff);font-weight:600}.ds-segments input:focus-visible+label{outline:2px solid var(--ink, #f2f6ff);outline-offset:2px}.ds-highlight{position:absolute;inset:4px auto 4px 4px;background:color-mix(in srgb,var(--accent, #8cbbff) 15%,transparent);width:calc(50% - 4px);border-radius:inherit;transition:left .42s var(--ease, cubic-bezier(.22,1,.36,1))}.ds-segments:has(input:nth-of-type(2):checked) .ds-highlight{left:50%}"
+    },
+    {
+      "name": "Publication filters",
+      "kind": "input",
+      "refersTo": "publication-search",
+      "description": "Search by title, author or venue and refine the list by year.",
+      "html": "<div class=\"ds-filters\"><label class=\"ds-field ds-search ds-glass\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"6.5\"/><path d=\"m15 15 5 5\"/></svg><input type=\"search\" aria-label=\"Search papers, authors or venues\" placeholder=\"Search papers, authors or venues\"></label><label class=\"ds-field ds-year ds-glass\"><select aria-label=\"Publication year\"><option>All years</option><option>2025</option><option>2024</option></select><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></label></div>",
+      "css": ".ds-glass{position:relative;isolation:isolate;box-sizing:border-box;--ds-tint:#1320358a;background:radial-gradient(ellipse 66% 160% at 0% 0%, #e1f6ff1c, transparent 48%), linear-gradient(165deg,#f5faff06 18%,#e9f3ff12 49%,#cce0ff0d 80%,#dcf8ff19), var(--ds-tint);color:var(--ink, #f2f6ff);border:1px solid #d0ebff38;box-shadow:inset 0 1px #ffffff21,inset 0 -1px #ffffff12,0 3px 14px #02061b2b;backdrop-filter:saturate(140%) blur(20px);-webkit-backdrop-filter:saturate(140%) blur(20px)}.ds-glass::before{content:\"\";position:absolute;pointer-events:none;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(126deg,#e9fcffa6 0%, #b4ceff20 19%, #f0f8ff05 44%, #effaff42 62%, #e2f8ff63 93%, #ffffff12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){.ds-glass{background:var(--surface,#111e35);border-color:var(--muted, #b1bfd6);backdrop-filter:none;-webkit-backdrop-filter:none}.ds-glass::before{display:none}}.ds-filters{display:flex;flex-wrap:wrap;gap:14px;font:400 1rem/1.55 var(--sans, \"Helvetica Neue\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, \"PingFang TC\", \"Microsoft JhengHei\", sans-serif)}.ds-field{display:flex;align-items:center;border-radius:30px;min-height:48px;color-scheme:dark}.ds-search{max-width:450px;flex:1 1 290px;gap:10px;padding:0 15px 0 18px}.ds-field svg{width:21px;flex:none;color:var(--muted, #b1bfd6);pointer-events:none}.ds-field :is(input,select){width:100%;min-width:0;min-height:48px;padding:0;background:none;border:0;font:inherit;color:inherit;appearance:none}.ds-field input::placeholder{color:var(--muted, #b1bfd6);opacity:1}.ds-year select{padding-inline:19px 44px;cursor:pointer}.ds-year svg{position:absolute;right:15px;width:17px}.ds-field:focus-within{outline:2px solid var(--accent, #8cbbff);outline-offset:4px}.ds-field :is(input,select):focus-visible{outline:none}.ds-field:is(:hover,:active,:focus-within) svg{color:var(--accent, #8cbbff)}"
+    },
+    {
+      "name": "Clear filters",
+      "kind": "button",
+      "refersTo": "button-clear",
+      "description": "Reset an empty publication search.",
+      "html": "<button class=\"ds-glass ds-action ds-clear\" type=\"button\">Clear filters</button>",
+      "css": ".ds-glass{position:relative;isolation:isolate;box-sizing:border-box;--ds-tint:#1320358a;background:radial-gradient(ellipse 66% 160% at 0% 0%, #e1f6ff1c, transparent 48%), linear-gradient(165deg,#f5faff06 18%,#e9f3ff12 49%,#cce0ff0d 80%,#dcf8ff19), var(--ds-tint);color:var(--ink, #f2f6ff);border:1px solid #d0ebff38;box-shadow:inset 0 1px #ffffff21,inset 0 -1px #ffffff12,0 3px 14px #02061b2b;backdrop-filter:saturate(140%) blur(20px);-webkit-backdrop-filter:saturate(140%) blur(20px)}.ds-glass::before{content:\"\";position:absolute;pointer-events:none;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(126deg,#e9fcffa6 0%, #b4ceff20 19%, #f0f8ff05 44%, #effaff42 62%, #e2f8ff63 93%, #ffffff12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){.ds-glass{background:var(--surface,#111e35);border-color:var(--muted, #b1bfd6);backdrop-filter:none;-webkit-backdrop-filter:none}.ds-glass::before{display:none}}.ds-action{box-sizing:border-box;cursor:pointer;color:var(--ink, #f2f6ff);font:500 1rem/1.55 var(--sans, \"Helvetica Neue\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, \"PingFang TC\", \"Microsoft JhengHei\", sans-serif);letter-spacing:-.012em;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.42em;min-height:44px;border-radius:50px;transition:transform .43s var(--ease, cubic-bezier(.22,1,.36,1)),box-shadow .35s}.ds-action:hover{transform:translateY(-2px);box-shadow:inset 0 1px #ffffff61,inset 0 -2px 14px #bcdcff29,0 6px 32px #01041f40}.ds-action:active{transform:scale(.94)}.ds-action:focus-visible {outline:2px solid var(--accent, #8cbbff);outline-offset:5px;}.ds-clear{padding:.75em 1.25em}"
+    },
+    {
+      "name": "Copy citation",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "Show a mint confirmation in place of the citation label.",
+      "html": "<button class=\"ds-glass ds-copy\" type=\"button\"><span class=\"ds-label\">Copy citation<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"11\" height=\"12\" rx=\"2\"/><path d=\"M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3\"/></svg></span><span class=\"ds-copied\" aria-hidden=\"true\">✓ Copied</span></button>",
+      "css": ".ds-glass{position:relative;isolation:isolate;box-sizing:border-box;--ds-tint:#1320358a;background:radial-gradient(ellipse 66% 160% at 0% 0%, #e1f6ff1c, transparent 48%), linear-gradient(165deg,#f5faff06 18%,#e9f3ff12 49%,#cce0ff0d 80%,#dcf8ff19), var(--ds-tint);color:var(--ink, #f2f6ff);border:1px solid #d0ebff38;box-shadow:inset 0 1px #ffffff21,inset 0 -1px #ffffff12,0 3px 14px #02061b2b;backdrop-filter:saturate(140%) blur(20px);-webkit-backdrop-filter:saturate(140%) blur(20px)}.ds-glass::before{content:\"\";position:absolute;pointer-events:none;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(126deg,#e9fcffa6 0%, #b4ceff20 19%, #f0f8ff05 44%, #effaff42 62%, #e2f8ff63 93%, #ffffff12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){.ds-glass{background:var(--surface,#111e35);border-color:var(--muted, #b1bfd6);backdrop-filter:none;-webkit-backdrop-filter:none}.ds-glass::before{display:none}}.ds-copy{box-sizing:border-box;cursor:pointer;color:var(--ink, #f2f6ff);font:500 1rem/1.55 var(--sans, \"Helvetica Neue\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, \"PingFang TC\", \"Microsoft JhengHei\", sans-serif);letter-spacing:-.012em;text-decoration:none;font-size:.95rem;font-weight:520;border-radius:28px;padding:0 16px}.ds-label,.ds-copied{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;transition:opacity .22s,translate .35s var(--ease, cubic-bezier(.22,1,.36,1))}.ds-label svg{width:18px;height:18px}.ds-copy:hover{color:var(--accent, #8cbbff)}.ds-copied{position:absolute;inset:0;color:#b7f3e3;opacity:0;translate:0 6px}.ds-copy:active .ds-label{opacity:0;translate:0 -6px}.ds-copy:active .ds-copied{opacity:1;translate:0 0}.ds-copy:focus-visible {outline:2px solid var(--accent, #8cbbff);outline-offset:5px;}"
+    },
+    {
+      "name": "Résumé download",
+      "kind": "button",
+      "refersTo": "button-download",
+      "description": "Download the PDF in the selected language.",
+      "html": "<a class=\"ds-glass ds-action ds-download\" href=\"assets/resume/chi-an-chen-en.pdf\" download>Download PDF<svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-glass{position:relative;isolation:isolate;box-sizing:border-box;--ds-tint:#1320358a;background:radial-gradient(ellipse 66% 160% at 0% 0%, #e1f6ff1c, transparent 48%), linear-gradient(165deg,#f5faff06 18%,#e9f3ff12 49%,#cce0ff0d 80%,#dcf8ff19), var(--ds-tint);color:var(--ink, #f2f6ff);border:1px solid #d0ebff38;box-shadow:inset 0 1px #ffffff21,inset 0 -1px #ffffff12,0 3px 14px #02061b2b;backdrop-filter:saturate(140%) blur(20px);-webkit-backdrop-filter:saturate(140%) blur(20px)}.ds-glass::before{content:\"\";position:absolute;pointer-events:none;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(126deg,#e9fcffa6 0%, #b4ceff20 19%, #f0f8ff05 44%, #effaff42 62%, #e2f8ff63 93%, #ffffff12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){.ds-glass{background:var(--surface,#111e35);border-color:var(--muted, #b1bfd6);backdrop-filter:none;-webkit-backdrop-filter:none}.ds-glass::before{display:none}}.ds-action{box-sizing:border-box;cursor:pointer;color:var(--ink, #f2f6ff);font:500 1rem/1.55 var(--sans, \"Helvetica Neue\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, \"PingFang TC\", \"Microsoft JhengHei\", sans-serif);letter-spacing:-.012em;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.42em;min-height:44px;border-radius:50px;transition:transform .43s var(--ease, cubic-bezier(.22,1,.36,1)),box-shadow .35s}.ds-action:hover{transform:translateY(-2px);box-shadow:inset 0 1px #ffffff61,inset 0 -2px 14px #bcdcff29,0 6px 32px #01041f40}.ds-action:active{transform:scale(.94)}.ds-action:focus-visible {outline:2px solid var(--accent, #8cbbff);outline-offset:5px;}.ds-download{padding:10px 17px;font-size:.97rem}.ds-download svg{width:1.25em;height:1.25em;rotate:90deg;transition:transform .48s var(--ease, cubic-bezier(.22,1,.36,1))}.ds-download:hover svg{transform:translateX(2px)}"
+    },
+    {
+      "name": "Credential disclosure",
+      "kind": "custom",
+      "refersTo": "disclosure",
+      "description": "Open the list by selecting its full heading.",
+      "html": "<details class=\"ds-credentials\"><summary><svg class=\"ds-fold\" aria-hidden=\"true\" viewBox=\"0 0 90 66\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><path d=\"M5 35L38 12Q42 9 47 11L85 24\" opacity=\"1.00\" style=\"--ds-leaf:0\"/><path d=\"M5 35L38 12Q42 9 47 11L85 24\" opacity=\"0.91\" style=\"--ds-leaf:1\"/><path d=\"M5 35L38 12Q42 9 47 11L85 24\" opacity=\"0.82\" style=\"--ds-leaf:2\"/><path d=\"M5 35L38 12Q42 9 47 11L85 24\" opacity=\"0.74\" style=\"--ds-leaf:3\"/><path d=\"M5 35L38 12Q42 9 47 11L85 24\" opacity=\"0.65\" style=\"--ds-leaf:4\"/><path d=\"M5 35L38 12Q42 9 47 11L85 24\" opacity=\"0.56\" style=\"--ds-leaf:5\"/><path d=\"M5 35L38 12Q42 9 47 11L85 24\" opacity=\"0.47\" style=\"--ds-leaf:6\"/><path d=\"M5 35L38 12Q42 9 47 11L85 24\" opacity=\"0.38\" style=\"--ds-leaf:7\"/></svg><strong>Professional &amp; vendor credentials</strong><span class=\"ds-glass ds-plus\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5v14\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></summary><p><span>2025</span> Gemini Certified Educator</p></details>",
+      "css": ".ds-glass{position:relative;isolation:isolate;box-sizing:border-box;--ds-tint:#1320358a;background:radial-gradient(ellipse 66% 160% at 0% 0%, #e1f6ff1c, transparent 48%), linear-gradient(165deg,#f5faff06 18%,#e9f3ff12 49%,#cce0ff0d 80%,#dcf8ff19), var(--ds-tint);color:var(--ink, #f2f6ff);border:1px solid #d0ebff38;box-shadow:inset 0 1px #ffffff21,inset 0 -1px #ffffff12,0 3px 14px #02061b2b;backdrop-filter:saturate(140%) blur(20px);-webkit-backdrop-filter:saturate(140%) blur(20px)}.ds-glass::before{content:\"\";position:absolute;pointer-events:none;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(126deg,#e9fcffa6 0%, #b4ceff20 19%, #f0f8ff05 44%, #effaff42 62%, #e2f8ff63 93%, #ffffff12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){.ds-glass{background:var(--surface,#111e35);border-color:var(--muted, #b1bfd6);backdrop-filter:none;-webkit-backdrop-filter:none}.ds-glass::before{display:none}}.ds-credentials{width:100%;border-top:1px solid var(--line, #c6deff26);color:var(--ink, #f2f6ff);font:400 1rem/1.55 var(--sans, \"Helvetica Neue\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, \"PingFang TC\", \"Microsoft JhengHei\", sans-serif)}.ds-credentials summary{display:grid;align-items:center;grid-template-columns:11% minmax(0,1fr) auto;gap:2.25%;padding:clamp(24px,2.6vw,40px) 0;cursor:pointer;list-style:none}.ds-credentials summary::-webkit-details-marker{display:none}.ds-credentials strong{font-size:clamp(1.16rem,2.4vw,2.15rem);font-weight:520;line-height:1.22;letter-spacing:-.023em;transition:color .24s}.ds-credentials summary:is(:hover,:focus-visible,:active) strong,.ds-credentials p span{color:var(--accent, #8cbbff)}.ds-credentials p{padding:24px 0;margin:0;border-top:1px solid var(--line, #c6deff26)}.ds-credentials p span{margin-right:1rem}.ds-fold{width:90%;max-width:90px;color:var(--accent, #8cbbff)}.ds-fold path{transform:translateY(calc(var(--ds-leaf)*1.8px));transition:transform .45s var(--ease, cubic-bezier(.22,1,.36,1))}.ds-credentials[open] .ds-fold path{transform:translateY(calc(var(--ds-leaf)*3.7px))}.ds-plus{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}.ds-plus svg{width:22px;transition:transform .5s var(--ease, cubic-bezier(.22,1,.36,1))}.ds-credentials[open] .ds-plus svg{transform:rotate(45deg)}.ds-credentials summary:focus-visible {outline:2px solid var(--accent, #8cbbff);outline-offset:5px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The moving hyphen",
+    "overview": "The first line reads “It starts with a question.” When the curtain lifts, its period lands between Chi and An. Moving that dot changes which part of Chi-An’s work the visitor sees first.\n\nThe name carries the poster. Below it, the same fine lines that form the ribbon separate questions, connect roles and trace examples. Give the artwork room to move and keep the words still enough to read.",
+    "keyCharacteristics": [
+      "A continuous CA signature with a short crossbar.",
+      "One ribbon of 53 threads, drawn from a fixed snapshot of weekly contributions.",
+      "Oversized names, quiet margins and full-width rows.",
+      "Glass controls on a flat, dark page."
+    ],
+    "rules": [
+      {
+        "name": "The Crossbar Rule",
+        "body": "Match the CA crossbar and the active mode underline to the current accent. Keep the white knob and the written mode labels visible in both states.",
+        "section": "colors"
+      },
+      {
+        "name": "The Glass Rule",
+        "body": "Put translucent glass on controls. Separate reading rows with a single hairline and leave the portrait unframed.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep all 53 threads within their band and clear of the type.",
+      "Do pair color with a label, underline or visible change in position.",
+      "Do preserve direct links and native disclosures when scripts are unavailable."
+    ],
+    "donts": [
+      "Don't split Chi from An when the surname wraps.",
+      "Don't turn the ruled indexes into grids of glass cards.",
+      "Don't present a study illustration as a measured result."
+    ]
+  }
+}

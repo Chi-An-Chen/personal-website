@@ -44,6 +44,15 @@ for (const file of files.filter((f) => f.endsWith(".html"))) {
   const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), (m) => m[1]);
   assert.equal(ids.length, new Set(ids).size, file);
   if (routes.includes(route)) {
+    assert.equal((html.match(/<h1(?: |>|\n)/g) ?? []).length, 1, file);
+    for (const id of ["top", "main", "contact"])
+      assert(ids.includes(id), file + " #" + id);
+    for (const [, refs] of html.matchAll(/\saria-(?:labelledby|controls|describedby)="([^"]+)"/g)) {
+      for (const id of refs.split(" ")) {
+        // Dialog headings are instantiated from a selected project at open.
+        if (id !== "dialog-title") assert(ids.includes(id), file + " " + id);
+      }
+    }
     assert(sitemap.includes("<loc>" + url.href + "</loc>"));
     assert(html.includes('rel="canonical" href="' + url.href + '"'));
     assert(
@@ -53,6 +62,12 @@ for (const file of files.filter((f) => f.endsWith(".html"))) {
     );
     assert.equal((html.match(/rel="alternate"/g) || []).length, 2);
     assert.equal(html.includes('id="opening"'), ["", "zh/"].includes(route));
+    if (route.endsWith("about/")) {
+      assert(html.includes("One must imagine Sisyphus happy."), file);
+      assert(html.includes("Albert Camus, <cite>The Myth of Sisyphus</cite>"), file);
+      for (const id of ["education", "credentials", "nvidia-dli"])
+        assert(ids.includes(id), file + " #" + id);
+    }
     if (route.endsWith("work/"))
       assert.equal(
         ids.filter((id) =>

@@ -1,17 +1,23 @@
 ---
-import type {Model,Props as Route} from '../routes'
-type Props=Route & {data:Model}
-const {locale:l,page:key,data:{nav,c,path,pagePath,brandMark,arrow,external}}=Astro.props
+import type { Model, Props as Route } from '../routes'
+type Props = Route & {data: Model}
+const {locale, page, data: {nav, c, path, pagePath, brandMark, arrow, external}} = Astro.props
+const zh = locale === 'zh'
 ---
 <header class="site-header">
-<a class="wordmark" href={path} aria-label="Chi-An Chen"><Fragment set:html={brandMark}/><span class="wordmark-name">Chi-An Chen</span></a>
-<nav class="desktop-nav" aria-label={l==='zh'?'主要導覽':'Main navigation'}>
-{nav.map(([id,label])=><a href={pagePath(id,l)} class={id==='resume'?'nav-resume':''} aria-current={key===id?'page':undefined}>{label}</a>)}
-</nav>
-<div class="nav-actions">
-<a class="language-link" href={pagePath(key,l==='zh'?'en':'zh')} lang={l==='zh'?'en':'zh-Hant'} aria-label={l==='zh'?'EN — Switch to English':'zh — 切換為繁體中文'}>{l==='zh'?'EN':'zh'}</a>
-<a href="#contact" class="nav-contact">{c.contact} <Fragment set:html={external}/></a>
-<button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-nav" aria-label={c.menu}><span></span><span></span></button></div>
-<nav id="mobile-nav" class="mobile-nav" aria-label={l==='zh'?'行動版導覽':'Mobile navigation'} hidden>
-{nav.map(([id,label],i)=><a href={pagePath(id,l)} class={id==='resume'?'nav-resume':''} aria-current={key===id?'page':undefined}><span>0{i+1}</span>{label}<Fragment set:html={arrow}/></a>)}
-<a href="#contact">{c.contact}<Fragment set:html={external}/></a></nav></header>
+  <a class="wordmark" href={path} aria-label={zh ? '陳麒安 · 首頁' : 'Chi-An Chen · Home'} aria-current={page==='home' ? 'page' : undefined}>
+    <Fragment set:html={brandMark}/>
+  </a>
+  <nav class="desktop-nav glass" aria-label={zh ? '主要導覽' : 'Main navigation'}>
+    {nav.map(([id,label]) => <a href={pagePath(id)} aria-current={page===id?'page':undefined}>{label}</a>)}
+  </nav>
+  <div class="nav-actions">
+    <a class="language-link" href={pagePath(page,zh?'en':'zh')} lang={zh?'en':'zh-Hant'} aria-label={zh?'EN — Switch to English':'繁中 — 切換為繁體中文'}>{zh?'EN':'繁中'}</a>
+    <a href={pagePath('resume')} class="nav-resume" aria-current={page==='resume'?'page':undefined}>{zh?'履歷':'Résumé'} <Fragment set:html={external}/></a>
+    <button type="button" class="menu-button glass" aria-expanded="false" aria-controls="mobile-nav" aria-label={c.menu}><span></span><span></span></button>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav glass" aria-label={zh?'行動版導覽':'Mobile navigation'} hidden>
+    {nav.map(([id,label]) => <a href={pagePath(id)} aria-current={page===id?'page':undefined}>{label}<Fragment set:html={arrow}/></a>)}
+    <a href="#contact">{c.contact}<Fragment set:html={arrow}/></a>
+  </nav>
+</header>

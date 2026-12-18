@@ -1,48 +1,80 @@
-import { reduced, tween, cancelMotion } from './motion.js?v=20';
+import { tween, cancelMotion } from './motion.js?v=25';
 
 export function initProjectDetailMotion(dialog, clone) {
   const progress = dialog.querySelector('.reading-progress > span');
-  const compact = matchMedia('(max-width: 800px), (pointer: coarse)');
+  const study = clone.querySelector('.project-study');
   const lifecycle = new AbortController();
   const seen = new Set();
   const active = new Set();
+  const drawing = new Set();
   let introSeen = false;
+  let lastScene;
   let disposed = false;
   let away = false;
   let stop = () => {};
 
-  function animate(element, frames, duration, delay = 0) {
+  function animate(element, frames, duration, delay = 0, group = active) {
     if (!element) return;
-    if (compact.matches) {
-      delay = Math.min(delay, 120);
-      duration = Math.min(duration, 500 - delay);
-    }
-    active.add(element);
-    tween(element, frames, { duration, delay }, () => active.delete(element));
+    group.add(element);
+    tween(element, frames, { duration, delay }, () => group.delete(element));
   }
 
-  function reveal(element, distance, duration, delay = 0) {
+  function reveal(element, distance, duration, delay) {
     animate(element, [
-      { opacity: .12, translate: `0 ${distance / (compact.matches ? 2 : 1)}px` },
-      { opacity: 1, translate: '0 0' }
+      { opacity: .32, translate: `0 ${distance}px` },
+      { opacity: 1, translate: '0 0' },
     ], duration, delay);
   }
 
   function revealSection(section, delay) {
     const methods = section.querySelector('.method-list');
-    if (methods) {
-      reveal(section.querySelector('h3'), 24, 600, delay);
-      methods.querySelectorAll('li').forEach((item, index) => {
-        reveal(item, 24, 550, Math.min(120, delay + Math.floor(index / 3) * 60));
-      });
-    } else reveal(section, 32, 650, delay);
+    if (!methods) return reveal(section, 16, 550, delay);
+    reveal(section.querySelector('h4'), 12, 500, delay);
+    methods.querySelectorAll('li').forEach((item, index) => {
+      reveal(item, 12, 500, Math.min(120, delay + Math.floor(index / 3) * 60));
+    });
   }
 
-  function revealCrop(figure) {
-    figure.querySelectorAll('.supervision-signals > div').forEach((node, index) => reveal(node, 24, 550, Math.min(index, 2) * 60));
-    animate(figure.querySelector('.signal-merge'), [{ opacity: 0, scale: '1 0' }, { opacity: 1, scale: '1 1' }], 400, 180);
-    reveal(figure.querySelector('.crop-model'), 24, 600, 280);
-    animate(figure.querySelector('.model-stem'), [{ opacity: 0, scale: '1 0' }, { opacity: 1, scale: '1 1' }], 350, 400);
+  // Paint only the active output. The native radio group determines the
+  // actual content, so cancellation and loading failures leave a complete study.
+  function cancelDrawing() {
+    drawing.forEach(cancelMotion);
+    drawing.clear();
+  }
+
+  function drawStudy() {
+    const value = study.querySelector('input:checked')?.value;
+    const scene = study.querySelector(`[data-scene="${value}"]`);
+    if (!scene) return;
+    // The class label is the common endpoint of both CROP formats. Carry
+    // that same line between positions, including a reversal mid-transition.
+    const previousLabel = lastScene?.querySelector('.output-label');
+    const previousY = previousLabel?.getBoundingClientRect().top;
+    const currentLabel = scene.querySelector('.output-label');
+    cancelDrawing();
+    const revealOutput = (element, delay) => animate(element, [
+      { opacity: .35, translate: '0 9px' },
+      { opacity: 1, translate: '0 0' },
+    ], 430, delay, drawing);
+    if (currentLabel && previousY != null) {
+      const distance = previousY - currentLabel.getBoundingClientRect().top;
+      animate(currentLabel, [
+        { translate: `0 ${distance}px` }, { translate: '0 0' },
+      ], 530, 0, drawing);
+      revealOutput(scene.querySelector('.rationale-lines'), 100);
+    } else revealOutput(scene, 0);
+    revealOutput(scene.querySelector('.sum strong'), 170);
+    revealOutput(scene.querySelector('.sum-check'), 250);
+    animate(study.querySelector('.study-capsule'), [
+      { scale: '.25 1' }, { scale: '1.18 .9', offset: .6 }, { scale: '1 1' },
+    ], 570, 0, drawing);
+    scene.querySelectorAll('.study-trace').forEach((path, index) => {
+      animate(path, [
+        { strokeDasharray: '1 1', strokeDashoffset: '1' },
+        { strokeDasharray: '1 1', strokeDashoffset: '0' },
+      ], 820, 60 + index * 65, drawing);
+    });
+    lastScene = scene;
   }
 
   function sync() {
@@ -54,64 +86,79 @@ export function initProjectDetailMotion(dialog, clone) {
     let frame = 0;
     let observer;
     let resizeObserver;
+
     function drawProgress() {
       frame = 0;
-      if (!live || disposed) return;
+      if (!live || disposed || !progress) return;
       const range = dialog.scrollHeight - dialog.clientHeight;
       const value = range > 0 ? Math.max(0, Math.min(1, dialog.scrollTop / range)) : 1;
-      if (progress) progress.style.transform = `scaleX(${value})`;
+      progress.style.transform = `scaleX(${value})`;
+      progress.style.opacity = range > 1 ? 1 : 0;
     }
+
     function schedule() {
       if (!frame && live) frame = requestAnimationFrame(drawProgress);
     }
-    dialog.addEventListener('scroll', schedule, { passive: true, signal: events.signal });
-    window.addEventListener('resize', schedule, { passive: true, signal: events.signal });
+
+    const passive = { passive: true, signal: events.signal };
+    dialog.addEventListener('scroll', schedule, passive);
+    window.addEventListener('resize', schedule, passive);
     if ('ResizeObserver' in window) {
       resizeObserver = new ResizeObserver(schedule);
       resizeObserver.observe(dialog);
       resizeObserver.observe(clone);
     }
     drawProgress();
-    if (!reduced.matches) {
-      if (!introSeen) {
-        introSeen = true;
-        ['.detail-intro .eyebrow', '.detail-intro .detail-name', '.detail-intro h2'].forEach((selector, index) => {
-          reveal(clone.querySelector(selector), 24 + index * 4, 600 + index * 75, index * 60);
-        });
-        const distance = compact.matches ? 12 : 24;
-        const art = clone.querySelector('.detail-art');
-        if (art) animate(art, [
-          { opacity: 0, translate: `0 ${distance}px`, scale: '.94' },
-          { opacity: getComputedStyle(art).opacity, translate: '0 0', scale: '1' }
-        ], 800, 120);
-      }
-      if ('IntersectionObserver' in window) {
-        observer = new IntersectionObserver(entries => {
-          if (!live || disposed) return;
-          entries.filter(entry => entry.isIntersecting && !seen.has(entry.target)).forEach(({ target }, index) => {
-            seen.add(target);
-            observer.unobserve(target);
-            if (target.matches('.crop-method')) revealCrop(target);
-            else revealSection(target, Math.min(index, 2) * 60);
-          });
-        }, { root: dialog, threshold: .08 });
-        clone.querySelectorAll('.detail-section,.crop-method').forEach(target => { if (!seen.has(target)) observer.observe(target); });
-      }
+
+    if (!introSeen) {
+      introSeen = true;
+      ['.detail-name', '.detail-source', '.detail-question', '.detail-contribution'].forEach((selector, index) => {
+        reveal(clone.querySelector(selector), 12 + index * 2, 540 + index * 50, index * 45);
+      });
     }
+    if (study) {
+      study.addEventListener('change', () => {
+        seen.add(study);
+        drawStudy();
+      }, { signal: events.signal });
+    }
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(entries => {
+        if (!live || disposed) return;
+        let order = 0;
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) {
+            if (target === study) cancelDrawing();
+            continue;
+          }
+          if (seen.has(target)) continue;
+          seen.add(target);
+          if (target === study) drawStudy();
+          else {
+            observer.unobserve(target);
+            revealSection(target, Math.min(order++, 2) * 60);
+          }
+        }
+      }, { root: dialog, threshold: .08 });
+      clone.querySelectorAll('.detail-section').forEach(target => {
+        if (!seen.has(target)) observer.observe(target);
+      });
+      if (study) observer.observe(study);
+    }
+
     stop = () => {
       live = false;
       events.abort();
       observer?.disconnect();
       resizeObserver?.disconnect();
       if (frame) cancelAnimationFrame(frame);
+      cancelDrawing();
       active.forEach(cancelMotion);
       active.clear();
     };
   }
 
   const options = { signal: lifecycle.signal };
-  reduced.addEventListener('change', sync, options);
-  compact.addEventListener('change', sync, options);
   document.addEventListener('visibilitychange', sync, options);
   window.addEventListener('pagehide', () => { away = true; stop(); }, options);
   window.addEventListener('pageshow', event => { if (event.persisted) { away = false; sync(); } }, options);

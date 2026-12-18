@@ -7,20 +7,33 @@ for (const locale of ['', 'zh/']) {
   assert.ok(html.includes('data-intro="skip"'), 'No-JS fallback shows content');
   const bootstrap = html.match(/<script data-intro-bootstrap>(.*?)<\/script>/s)?.[1];
   assert.ok(bootstrap);
-  for (const [name, hash, reduced, seen, denied, expected] of [
+  for (const [name, hash, historical, seen, denied, expected] of [
     ['first visit', '', false, null, false, 'show'],
     ['return visit', '', false, '1', false, 'skip'],
     ['deep link', '#contact', false, null, false, 'skip'],
-    ['reduced motion', '', true, null, false, 'skip'],
-    ['storage denied', '', false, null, true, 'skip'],
+    ['history return', '', true, null, false, 'skip'],
+    ['storage denied', '', false, null, true, 'show'],
   ]) {
     const document = {documentElement: {dataset: {intro:'skip'}}};
+    let load;
     vm.runInNewContext(bootstrap, {document, location:{hash},
-      matchMedia:()=>({matches:reduced}),
+      window:{addEventListener(type,fn){if(type==='load')load=fn;}},
+      performance:{getEntriesByType:()=>[{type:historical?'back_forward':'navigate'}]},
+      matchMedia:()=>({matches:true}),
       sessionStorage:{getItem(){if(denied)throw new Error('denied');return seen;}}});
     assert.equal(document.documentElement.dataset.intro, expected, name);
+    document.getElementById=()=>({hasAttribute:()=>true});
+    load();
+    assert.equal(document.documentElement.dataset.intro,expected,'Ready intro waits for a gesture');
+    document.getElementById=()=>null;
+    load();
+    assert.equal(document.documentElement.dataset.intro,'skip','A failed home module cannot lock the page');
   }
   assert.ok(html.includes('id="opening"'));
+  assert.ok(html.includes(locale ? "從一個問題開始" : "It starts with <em>a question</em>"));
+  assert.equal((html.match(/role="switch"/g) || []).length,1);
+  assert.ok(html.includes('class="period"'));
+  assert.ok(html.includes('class="hyphen-knob"'));
   assert.ok(html.includes('class="replay-intro"'));
   for (const page of ['experience','achievements','work','about','resume']) {
     const source = fs.readFileSync(`dist/${locale}${page}/index.html`, 'utf8');
@@ -28,7 +41,7 @@ for (const locale of ['', 'zh/']) {
     assert.ok(!source.includes('data-intro-bootstrap'));
   }
 }
-console.log('Both locales: first entry, revisit, deep link, reduced motion, storage denial, and subpages passed.');
+console.log('Both locales: first entry, revisit, deep link, full animation, history return, storage denial, and subpages passed.');
 
 globalThis.window = new EventTarget();
 globalThis.document = Object.assign(new EventTarget(), { readyState: 'interactive', hidden: false, prerendering: false });

@@ -32,7 +32,7 @@ globalThis.CSS = { supports: () => true };
 globalThis.window = new EventTarget();
 globalThis.document = Object.assign(new EventTarget(), {
   body:new Element('body'), documentElement:{dataset:{intro:'skip'}}, hidden:false,
-  querySelector: selector => ({ '.site-header':header, '#project-dialog':dialog })[selector],
+  querySelector: selector => ({ '.desktop-nav':header, '#project-dialog':dialog })[selector],
   getElementById: id => id === 'portfolio-glass-refraction-1' ? {} : null,
   createElementNS(ns,tag) { assert.equal(ns,'http://www.w3.org/2000/svg'); return new Element(tag); }
 });

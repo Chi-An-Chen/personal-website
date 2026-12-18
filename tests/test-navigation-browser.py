@@ -21,9 +21,23 @@ def check_flows(page, origin, locale):
     expect(crop).to_be_focused()
     expect(crop).to_be_in_viewport(ratio=1)
 
+    # One Back action returns from a sequence of detail views to its origin.
+    crop.press("Enter")
+    page.locator("#project-dialog .detail-next").press("Enter")
+    page.wait_for_url(work + "#detail-veritool")
+    expect(page.locator("#project-dialog .study-veritool")).to_be_visible()
+    page.go_back()
+    expect(crop).to_be_focused()
+    expect(page.locator("#project-dialog")).to_be_hidden()
+
     for opener in page.locator(".project-open").all():
         opener.press("Enter")
         expect(close).to_be_focused()
+        group = page.locator("#project-dialog .study-switch")
+        for choice in group.locator("label").all():
+            choice.click()
+            value = group.locator("input:checked").input_value()
+            expect(page.locator(f'#project-dialog [data-scene="{value}"]')).to_be_visible()
         page.keyboard.press("Escape")
         expect(opener).to_be_focused()
 
@@ -61,6 +75,57 @@ def check_flows(page, origin, locale):
     assert not urlsplit(page.url).query
 
 
+    # Mock both Clipboard outcomes to avoid changing a developer's clipboard.
+    page.evaluate("""Object.defineProperty(navigator, 'clipboard', {
+      configurable: true, value: {writeText: async text=>{window.testCitation=text}}
+    })""")
+    copy = page.locator(".copy-citation").first
+    citation = copy.get_attribute("data-citation")
+    copy.click()
+    expect(copy).to_have_attribute("aria-label", "已複製引用" if other else "Citation copied")
+    assert page.evaluate("window.testCitation") == citation
+    page.evaluate("() => { navigator.clipboard.writeText=async()=>{throw new Error('denied')}; }")
+    copy.click()
+    field = page.locator(".citation-text")
+    expect(field).to_be_focused()
+    expect(field).to_have_value(citation)
+    assert field.evaluate("e=>e.selectionEnd-e.selectionStart===e.value.length")
+    field.press("Escape")
+    expect(field).to_have_count(0)
+    expect(copy).to_be_focused()
+
+    year.select_option("2024")
+    award = page.locator('.awards-list a[href^="#paper-"]').first
+    award.click()
+    expect(year).to_have_value("all")
+    expect(page.locator(award.get_attribute('href'))).to_be_in_viewport()
+
+    page.goto(f"{origin}{locale}/about/#credentials")
+    expect(page.locator(".quote-bookmark blockquote")).to_have_text("One must imagine Sisyphus happy.")
+    expect(page.locator(".quote-bookmark cite")).to_have_text("The Myth of Sisyphus")
+    for section in page.locator("details.credentials").all():
+        summary = section.locator("summary")
+        summary.press("Enter")
+        expect(summary).to_have_attribute("aria-expanded", "false")
+        summary.press("Enter")
+        expect(summary).to_have_attribute("aria-expanded", "true")
+        expect(section.locator(".disclosure-content")).to_be_visible()
+    page.goto(f"{origin}{locale}/experience/#role-papago")
+    role = page.locator("#role-papago summary")
+    role.press("Enter")
+    expect(role).to_have_attribute("aria-expanded", "false")
+    role.press("Space")
+    expect(role).to_have_attribute("aria-expanded", "true")
+    page.goto(f"{origin}{locale}/resume/")
+    pdf = page.locator(".resume-download").get_attribute("href")
+    assert pdf.endswith("chi-an-chen-" + ("zh" if locale else "en") + ".pdf")
+    with page.expect_download() as download:
+        page.locator(".resume-download").click()
+    assert download.value.failure() is None
+    with download.value.path().open("rb") as downloaded:
+        assert downloaded.read(5) == b"%PDF-"
+
+
 if __name__ == "__main__":
     origin = (sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:4173").rstrip("/")
     with sync_playwright() as playwright:
@@ -71,5 +136,5 @@ if __name__ == "__main__":
                                               has_touch=width == 390, is_mobile=width == 390)
                 check_flows(context.new_page(), origin, locale)
                 context.close()
-                print(f"{width}px {locale or '/en'}: project focus, language filters and paper search passed")
+                print(f"{width}px {locale or '/en'}: projects, languages, papers, awards, courses, roles and résumé passed")
         browser.close()

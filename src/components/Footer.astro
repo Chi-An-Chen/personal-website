@@ -1,5 +1,14 @@
 ---
-interface Props {home:boolean, zh:boolean, top:string}
-const {home,zh,top}=Astro.props
+interface Props {home: boolean, zh: boolean, top: string}
+const {home, zh, top} = Astro.props
 ---
-<footer class="site-footer section-shell"><span>© 2026 Chi-An Chen</span>{home&&<button class="replay-intro" type="button">{zh?'播放開場':'Play intro'} ↺</button>}<a href="#top">{top} ↑</a></footer>
+<footer class="site-footer section-shell">
+  <span>© 2026 Chi-An Chen</span>
+  {home && <button class="replay-intro" type="button">
+    {zh?'重播開場':'Replay intro'}
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 6v5h5M4 11a8 8 0 1 1 2.2 6.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>}
+  <a href="#top">{top} ↑</a>
+</footer>

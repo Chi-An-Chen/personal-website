@@ -1,15 +1,7 @@
 import assert from 'node:assert/strict';
 
-const preferences = new Map();
-globalThis.matchMedia = query => {
-  if (!preferences.has(query)) preferences.set(query, {
-    matches: false, listeners: [],
-    addEventListener(_, listener) { this.listeners.push(listener); },
-    change(matches) { this.matches = matches; this.listeners.forEach(listener => listener({ matches })); }
-  });
-  return preferences.get(query);
-};
-const { tween, cancelMotion, reduced } = await import('../dist/assets/motion.js');
+globalThis.matchMedia = () => ({matches: true});
+const {tween,cancelMotion} = await import('../dist/assets/motion.js');
 const calls = [];
 const element = { animate(frames, options) {
   const animation = { frames, options, canceled: false, cancel() { this.canceled = true; } };
@@ -31,13 +23,9 @@ cancelMotion(element);
 calls.at(-1).onfinish();
 assert.equal(completed, 1);
 tween(element, frames, {}, () => completed++);
-reduced.change(true);
-assert.equal(completed, 2, 'Changing the preference must finish an in-flight state change');
-const count = calls.length;
-tween(element, frames, {}, () => completed++);
-assert.equal(calls.length, count, 'Reduced motion must bypass JS animation');
-assert.equal(completed, 3);
-reduced.change(false);
+assert.equal(completed, 1, 'An animation runs until the browser completes it');
+calls.at(-1).onfinish();
+assert.equal(completed, 2);
 tween({}, frames, {}, () => completed++);
-assert.equal(completed, 4, 'Browsers without WAAPI must still complete the action');
-console.log('Motion lifecycle: retarget, stale callbacks, fill cleanup, live reduced motion, and native fallback passed.');
+assert.equal(completed, 3, 'Browsers without WAAPI must still complete the action');
+console.log('Motion lifecycle: retarget, stale callbacks, fill cleanup, full animation and native fallback passed.');

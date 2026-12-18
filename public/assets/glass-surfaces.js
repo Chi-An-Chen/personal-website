@@ -36,12 +36,12 @@ function svgElement(name, attributes) {
 
 export function initGlassSurfaces() {
   if (controller) return controller;
-  const header = document.querySelector('.site-header');
+  const header = document.querySelector('.desktop-nav');
   if (!header || typeof MutationObserver === 'undefined' || !supportsRefraction()) return { dispose() {} };
   const dialog = document.querySelector('#project-dialog');
   const topbar = dialog?.querySelector('.dialog-topbar');
   const desktop = matchMedia('(min-width: 801px) and (hover: hover) and (pointer: fine)');
-  const staticMode = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
+  const staticMode = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
   let id;
   do { id = `portfolio-glass-refraction-${++nextID}`; } while (document.getElementById(id));
   const svg = svgElement('svg', { width: 0, height: 0, 'aria-hidden': 'true', focusable: 'false' });
@@ -102,7 +102,7 @@ export function initGlassSurfaces() {
     if (surface !== desiredSurface()) { sync(); return; }
     if (!surface) return;
     const width = surface.offsetWidth, height = surface.offsetHeight;
-    const radius = Number.parseFloat(getComputedStyle(surface).borderTopLeftRadius) || 0;
+    const radius = Math.min(height / 2, Number.parseFloat(getComputedStyle(surface).borderTopLeftRadius) || 0);
     let entry = cache.get(surface);
     if (!entry || entry.width !== width || entry.height !== height || entry.radius !== radius) {
       let map = null;

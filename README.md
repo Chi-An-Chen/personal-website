@@ -1,8 +1,8 @@
-# Chi-An Chen — Research & Engineering
+# Chi-An Chen — AI Research & Engineering
 
 [English](https://chi-an-chen.github.io/personal-website/) · [繁體中文](https://chi-an-chen.github.io/personal-website/zh/)
 
-GitHub is the maintained source for the bilingual portfolio. This Astro static site follows the published Sites v25 design and content. The original Sites project is independent. The earlier four-page design documents in docs/ describe the previous release.
+This repository maintains the bilingual Astro portfolio published on GitHub Pages. English is the root language. The previous Sites project is independent. See [PRODUCT.md](PRODUCT.md) for the audience and scope and [DESIGN.md](DESIGN.md) for the current visual system. The older plans under `docs/` describe previous releases.
 
 ## Development
 
@@ -16,12 +16,22 @@ node scripts/check-build.mjs
 npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
-Open http://127.0.0.1:4321/personal-website/ . The existing GitHub Actions workflow checks main and publishes only dist/. The build check covers routes, links, fragments, metadata, PDF allowlist and eight motion suites. For optional navigation QA with Python Playwright and Chrome, run `python3 tests/test-navigation-browser.py http://127.0.0.1:4321/personal-website` against the preview.
+Open [the preview](http://127.0.0.1:4321/personal-website/). The GitHub Actions workflow checks `main` and publishes only `dist/`. The build check covers routes, language metadata, fragments, local assets, public PDFs and browser-independent motion tests.
 
-## Editing
+With Python Playwright and Chrome installed, run the browser checks against the preview.
 
-- Edit bilingual copy, projects, roles and awards in src/data/content.mjs. Maintain professional contributions and résumé data in professional-content.mjs and publication and credential records in records.json. Treat template inputs as trusted editorial content. Escape plain text before interpolating it into HTML.
-- src/routes.ts defines the six English routes and their zh counterparts. src/components owns layout, navigation, footer and dialog. src/templates contains build-time page fragments that preserve the original DOM and SVG identifiers.
-- Public URLs include the project base. Keep the language switch, query filters and detail hashes intact. public/assets/legacy.js maps historical research, publication and role links. Compatibility pages include a normal link for readers without JavaScript.
-- Edit original styles and ES modules under public/assets. Preserve the module query versions consistently when changing assets. The introductory WebGL scene loads its React runtime only while the intro is shown. Keep vendor licenses together with their files.
-- The only tracked PDFs are the two published résumés. To update them after changing facts, install reportlab and pypdf and run `python3 scripts/build-resume-pdf.py` with Unicode fonts (see --help). Check both pages and links per language. Normal builds need no Python, local fonts, private documents or Sites access.
+```sh
+python3 tests/test-navigation-browser.py http://127.0.0.1:4321/personal-website
+python3 tests/test-poster-browser.py http://127.0.0.1:4321/personal-website
+```
+
+The second script also accepts `--engine webkit` or `--engine firefox` if those Playwright browsers are available. Chrome exercises the swipe and drag paths with emulated touch events. Check the native interactions on phones when available.
+
+## Editing the site
+
+- `src/routes.ts` defines Home, Work, Experience, Achievements, About and Résumé in both languages. Keep the project base, alternate locale, section IDs, filters and project hashes intact. `public/assets/legacy.js` maps older URLs. The six compatibility pages have plain fallback links.
+- Maintain shared copy, projects, roles and awards in `src/data/content.mjs`, contribution and résumé data in `professional-content.mjs`, and publication and credential records in `records.json`. Page-specific copy lives in `src/templates`. Escape text before interpolating it into HTML. Project illustrations are examples. Keep publication status, actual work and research results tied to the underlying records.
+- On a fresh visit the curtain waits for a gesture. A direct fragment link bypasses it. Replay is in the footer. The control between “Chi” and “An” accepts a click, tap, arrow keys or drag. `?mode=engineering` selects the amber state.
+- `public/assets/home.js` coordinates the handoff to the hyphen. `opening-glass.js` draws the curtain with an animated CSS fallback. `opening-background.js` draws 53 strokes from a fixed public contribution snapshot. Animation is enabled on all screen sizes and under either OS motion setting. Expensive continuous drawing stops when the scene is out of view or the tab is hidden. Keep the skip and replay affordances, keyboard access and native no-script content.
+- Keep module and stylesheet query versions consistent when replacing files. The Latin regular and italic fallback faces under `public/assets/vendor/baskervville` are from `@fontsource/baskervville` 5.3.1 with the included OFL. The displacement map license and source notes accompany `vendor/liquid-glass`.
+- The two WebP portrait sizes and two curated public résumé PDFs are existing portfolio assets. Keep raw documents, private records and local review captures out of version control. To regenerate the PDFs after a content change, use `scripts/build-resume-pdf.py --help` for fonts and dependencies. Verify both pages and links in both languages. Normal site builds require none of those source materials.

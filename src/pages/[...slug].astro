@@ -14,7 +14,10 @@ const href=base+(zh?'zh/':'')+destination
 ---
 <!DOCTYPE html>
 {Astro.props.locale?<Layout {...Astro.props}/>:(
-<html lang={zh?'zh-Hant':'en'}><head><meta charset="UTF-8"/><meta name="robots" content="noindex, follow"/><title>Chi-An Chen</title>
+<html lang={zh?'zh-Hant':'en'}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="color-scheme" content="dark"/><meta name="theme-color" content="#070f21"/>
+<style>html{background:#070f21;color:#f2f6ff;font:1.125rem/1.5 system-ui,sans-serif}main{padding:10vh 6vw}a{color:#8cbbff}</style>
+<meta name="robots" content="noindex, follow"/><title>Chi-An Chen</title>
 <link rel="canonical" href={new URL(href.split('#')[0],Astro.site)}/>
 <script is:inline type="module" src={base+'assets/legacy.js'}></script>
 </head><body data-locale={zh?'zh':'en'} data-page={legacy.split('/').pop()} data-destination={destination}>

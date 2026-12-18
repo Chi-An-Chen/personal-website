@@ -1,7 +1,7 @@
 import "./legacy.js";
-import { initAmbientMotion } from './ambient-motion.js?v=19';
+import { initAmbientMotion } from './ambient-motion.js?v=25';
 
-import { reduced, tween, cancelMotion, presentation, afterPagePresentation, initDisclosures, initReveals, initExhibition } from './motion.js?v=20';
+import { tween, cancelMotion, presentation, afterPagePresentation, initDisclosures, initReveals, initReadingPosition } from './motion.js?v=25';
 
 (() => {
   'use strict';
@@ -10,62 +10,8 @@ import { reduced, tween, cancelMotion, presentation, afterPagePresentation, init
   const ui = JSON.parse($('#ui-data').textContent);
   document.body.classList.add('interactive');
   const opening = $('#opening');
-  const root = document.documentElement;
   const presented = afterPagePresentation();
   let hasPresented = false;
-  let openingObserver;
-  let openingPlayed = false;
-  function rememberIntro(){try{sessionStorage.setItem('ca-intro-v2','1');}catch{}}
-  function finishIntro(){
-    if(root.dataset.intro!=='show')return;
-    const height=opening.getBoundingClientRect().height;
-    const y=window.scrollY;
-    root.dataset.intro='skip';
-    opening.classList.remove('is-playing');
-    rememberIntro();
-    window.scrollTo({top:Math.max(0,y-height),behavior:'instant'});
-    openingObserver?.disconnect();
-  }
-  function startIntro(){
-    if(!hasPresented||root.dataset.intro!=='show'||document.hidden||openingPlayed||reduced.matches)return;
-    openingPlayed=true;
-    opening.classList.add('is-playing');
-    if('IntersectionObserver' in window){
-      openingObserver?.disconnect();
-      openingObserver=new IntersectionObserver(entries=>{
-        if(entries.some(entry=>!entry.isIntersecting&&entry.boundingClientRect.bottom<=1))finishIntro();
-      },{threshold:0});
-      openingObserver.observe(opening);
-    }
-  }
-  document.addEventListener('visibilitychange',()=>{
-    opening?.classList.toggle('is-paused',document.hidden);
-    if(!document.hidden)startIntro();
-  });
-  $$('.opening-enter,.opening-skip').forEach(link=>link.addEventListener('click',event=>{
-    event.preventDefault();
-    rememberIntro();
-    const instant=reduced.matches||link.classList.contains('opening-skip');
-    if(instant||!('IntersectionObserver' in window)){finishIntro();window.scrollTo({top:0,behavior:'instant'});}
-    else window.scrollTo({top:opening.offsetHeight+1,behavior:'smooth'});
-    history.replaceState(null,'',location.pathname+location.search+'#top');
-    $('.hero h1').setAttribute('tabindex','-1');
-    $('.hero h1').focus({preventScroll:true});
-  }));
-  $('.skip-link').addEventListener('click',()=>{finishIntro();});
-  reduced.addEventListener('change',()=>{if(reduced.matches)finishIntro();});
-  $('.replay-intro')?.addEventListener('click',()=>{
-    openingPlayed=false;
-    opening.classList.remove('is-playing');
-    root.dataset.intro='show';
-    history.replaceState(null,'',location.pathname+location.search);
-    window.scrollTo({top:0,behavior:'instant'});
-    void opening.offsetWidth;
-    startIntro();
-    $('.opening-skip').focus({preventScroll:true});
-  });
-  window.addEventListener('pagehide',()=>{if(openingPlayed && root.dataset.intro==='show')rememberIntro();});
-  window.addEventListener('pageshow',event=>{if(event.persisted && openingPlayed)finishIntro();});
   const dialog = $('#project-dialog');
   const canDialog = dialog && typeof dialog.showModal === 'function';
   const ambient = initAmbientMotion();
@@ -106,10 +52,13 @@ import { reduced, tween, cancelMotion, presentation, afterPagePresentation, init
   function syncLanguageLink(){
     const target=new URL(alternatePath,location.origin);
     const category=filters && $('[aria-pressed=true]',filters).dataset.filter;
+    if(opening && new URLSearchParams(location.search).get('mode')==='engineering')target.searchParams.set('mode','engineering');
     if(category && category!=='all')target.searchParams.set('category',category);
     if(year && year.value!=='all')target.searchParams.set('year',year.value);
     if(location.hash && document.getElementById(location.hash.slice(1)))target.hash=location.hash;
     languageLink.href=target.href;
+    const dialogLanguage=$('.dialog-language');
+    if(dialogLanguage)dialogLanguage.href=target.href;
   }
   function saveFilter(name,value){
     const url=new URL(location.href);
@@ -151,13 +100,13 @@ import { reduced, tween, cancelMotion, presentation, afterPagePresentation, init
       p.hidden=button.dataset.filter!=='all'&&p.dataset.category!==button.dataset.filter;
       if(!p.hidden)count++;
     });
-    $('.work-count').textContent=`${String(count).padStart(2,'0')} ${ui.projects}`;
+    $('.work-count').textContent=`${count} ${ui.projects}`;
     if(!animate)return;
     const after=new Map(projectElements.filter(p=>!p.hidden).map(p=>[p,p.getBoundingClientRect()]));
     after.forEach((rect,p)=>{
       if(rect.top>=innerHeight||rect.bottom<=0)return;
       const previous=before.get(p);
-      // Distant cards enter locally instead of flying in from an off-screen grid row.
+      // Reposition visible rows. Enter distant work locally.
       const nearby=previous&&previous.top<innerHeight&&previous.bottom>0&&Math.abs(previous.top-rect.top)<160;
       tween(p,[{translate:nearby?`${previous.left-rect.left}px ${previous.top-rect.top}px`:'0 8px',opacity:nearby?1:.4},
         {translate:'0 0',opacity:1}],{duration:240});
@@ -192,29 +141,58 @@ import { reduced, tween, cancelMotion, presentation, afterPagePresentation, init
   window.addEventListener('popstate',restoreFilters);
   window.addEventListener('pageshow',event=>{if(event.persisted)restoreFilters();});
   window.addEventListener('hashchange',syncLanguageLink);
+  window.addEventListener('focuschange',syncLanguageLink);
   languageLink.addEventListener('click',syncLanguageLink);
   let toastTimer;
   function toast(message){const el=$('#toast');clearTimeout(toastTimer);el.textContent=message;el.classList.add('visible');toastTimer=setTimeout(()=>el.classList.remove('visible'),3000);}
-  const copiedTimers=new WeakMap();
-  const copyStatus=document.createElement('span');copyStatus.className='sr-only';copyStatus.setAttribute('role','status');document.body.append(copyStatus);
+  function manualCopy(button) {
+    const text = document.createElement('textarea');
+    text.className = 'citation-text';
+    text.setAttribute('aria-label',$('.copy-label',button).textContent.trim());
+    text.readOnly = true;
+    text.value = button.dataset.citation;
+    text.rows = 4;
+    button.closest('.pub-actions').insertAdjacentElement('afterend',text);
+    text.addEventListener('blur',()=>text.remove(),{once:true});
+    text.addEventListener('keydown',event=>{
+      if (event.key==='Escape') button.focus();
+    });
+    text.focus();
+    text.select();
+    toast(document.body.dataset.copyFail);
+  }
+
   $$('.copy-citation').forEach(button=>{
-    const label=document.createElement('span');label.className='copy-label';label.append(...button.childNodes);
-    const feedback=document.createElement('span');feedback.className='copy-feedback';feedback.setAttribute('aria-hidden','true');
-    feedback.textContent=document.body.dataset.locale==='zh'?'✓ 已複製':'✓ Copied';
+    const label = document.createElement('span');
+    label.className = 'copy-label';
+    label.append(...button.childNodes);
+    const feedback = document.createElement('span');
+    feedback.className = 'copy-feedback';
+    feedback.setAttribute('aria-hidden','true');
+    feedback.textContent = document.body.dataset.locale==='zh'?'✓ 已複製':'✓ Copied';
     button.append(label,feedback);
-  });
-  $$('.copy-citation').forEach(button=>button.addEventListener('click',async()=>{
-    try{
-      if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(button.dataset.citation);
-      else {
-        const field=document.createElement('textarea');field.value=button.dataset.citation;field.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(field);field.select();const ok=document.execCommand('copy');field.remove();button.focus();if(!ok)throw new Error('Clipboard unavailable');
+    let timer, request = 0;
+    function reset() {
+      button.classList.remove('is-copied');
+      button.removeAttribute('aria-label');
+    }
+    button.addEventListener('click',async()=>{
+      const id = ++request;
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(button.dataset.citation);
+        if (id!==request) return;
+        button.classList.add('is-copied');
+        button.setAttribute('aria-label', document.body.dataset.copied);
+        $('#toast').textContent = document.body.dataset.copied;
+        timer = setTimeout(reset,1800);
+      } catch {
+        if (id!==request) return;
+        reset();
+        manualCopy(button);
       }
-      clearTimeout(copiedTimers.get(button));
-      button.classList.add('is-copied');button.setAttribute('aria-label',document.body.dataset.copied);
-      copyStatus.textContent=document.body.dataset.copied;
-      copiedTimers.set(button,setTimeout(()=>{button.classList.remove('is-copied');button.removeAttribute('aria-label');copyStatus.textContent='';},1800));
-    }catch{clearTimeout(copiedTimers.get(button));button.classList.remove('is-copied');button.removeAttribute('aria-label');toast(document.body.dataset.copyFail);}
-  }));
+    });
+  });
 
   let lastOpener=null,detailOrigin=null,dialogClosing=false,pendingReturnFocus=null;
   let stopDetailMotion=()=>{};
@@ -250,12 +228,20 @@ import { reduced, tween, cancelMotion, presentation, afterPagePresentation, init
         else if(value.startsWith('#')&&graphicIds.has(value.slice(1)))el.setAttribute(name,`#${graphicIds.get(value.slice(1))}`);
       }
     });
+    $$('[aria-labelledby],[aria-describedby],[aria-controls]',clone).forEach(el=>{
+      for(const key of ['aria-labelledby','aria-describedby','aria-controls']){
+        if (!el.hasAttribute(key))continue;
+        const ids=el.getAttribute(key).split(' ').map(id=>graphicIds.get(id)||id);
+        el.setAttribute(key,ids.join(' '));
+      }
+    });
     $$('label[for]',clone).forEach(el=>el.htmlFor=`dialog-${el.htmlFor}`);
     $$('input[name]',clone).forEach(el=>el.name=`dialog-${el.name}`);
     $('h2',clone).id='dialog-title';
     $('.dialog-content').replaceChildren(clone);
     lastOpener=opener||$(`[data-project="${id}"]`);
     if(push){detailOrigin=currentRoute();history.pushState({project:id,detailOrigin},'',`#detail-${id}`);}
+    syncLanguageLink();
     if(!dialog.open){dialog.showModal();document.body.classList.add('modal-open');}
     dialog.scrollTop=0;
     const closeButton=$('.dialog-close',dialog);
@@ -270,7 +256,7 @@ import { reduced, tween, cancelMotion, presentation, afterPagePresentation, init
     if(!hasPresented)presented.then(enter);
     else if(!push)requestAnimationFrame(enter);
     else enter();
-    Promise.all([presented,import('./detail-motion.js?v=20')]).then(([,detail])=>{
+    Promise.all([presented,import('./detail-motion.js?v=25')]).then(([,detail])=>{
       if(current())stopDetailMotion=detail.initProjectDetailMotion(dialog,clone);
     }).catch(()=>{});
     ambient.sync();
@@ -301,6 +287,17 @@ import { reduced, tween, cancelMotion, presentation, afterPagePresentation, init
       if(e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
       e.preventDefault();openProject(a.dataset.project,a);
     }));
+    dialog.addEventListener('click',e=>{
+      const next=e.target.closest('.detail-next[data-next-project]');
+      if(!next || e.button!==0 || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey)return;
+      const id=next.dataset.nextProject;
+      if(!document.getElementById('detail-'+id))return;
+      e.preventDefault();
+      const state=history.state?.detailOrigin ? {...history.state,project:id} : null;
+      history.replaceState(state,'','#detail-'+id);
+      // A series of studies is one history step back to the original filtered list.
+      openProject(id,lastOpener,false);
+    });
     $('.dialog-close').addEventListener('click',()=>closeProject());
     dialog.addEventListener('cancel',e=>{e.preventDefault();closeProject();});
     dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeProject();}});
@@ -330,32 +327,26 @@ import { reduced, tween, cancelMotion, presentation, afterPagePresentation, init
     if(destination)location.replace(`${base}${destination}/${location.hash}`);
   }
   initDisclosures();
+  initReadingPosition();
+  if (['about','achievements'].includes(document.body.dataset.page)) {
+    import('./recognition.js?v=25').then(m=>m.initRecognition());
+  }
   presented.then(() => {
     hasPresented = true;
-    startIntro();
-    delete root.dataset.entry;
     initReveals();
-    initExhibition();
     initNavigationPrefetch();
-
-    // Soft blur and native controls work immediately. Keep lens generation outside the entrance.
-    const fine = matchMedia('(min-width: 801px) and (hover: hover) and (pointer: fine)');
-    let loaded = false;
-    function loadDesktopEffects() {
-      if (loaded || !fine.matches || reduced.matches || document.hidden) return;
-      loaded = true;
-      fine.removeEventListener('change', loadDesktopEffects);
-      reduced.removeEventListener('change', loadDesktopEffects);
-      document.removeEventListener('visibilitychange', loadDesktopEffects);
-      import('./glass-surfaces.js?v=20').then(module => module.initGlassSurfaces()).catch(()=>{});
-      if (opening) import('./pointer-motion.js?v=20').then(module => module.initPointerMotion()).catch(()=>{});
+    // Native blur is present at first paint. Prepare the optional desktop
+    // displacement map only after the controls can be used.
+    const wide = matchMedia('(min-width: 801px) and (hover: hover) and (pointer: fine)');
+    function addOptics() {
+      if (!wide.matches || document.hidden) return;
+      wide.removeEventListener('change',addOptics);
+      document.removeEventListener('visibilitychange',addOptics);
+      import('./glass-surfaces.js?v=25').then(m=>m.initGlassSurfaces()).catch(()=>{});
     }
-    window.setTimeout(() => {
-      fine.addEventListener('change', loadDesktopEffects);
-      reduced.addEventListener('change', loadDesktopEffects);
-      document.addEventListener('visibilitychange', loadDesktopEffects);
-      loadDesktopEffects();
-    }, 1100);
+    wide.addEventListener('change',addOptics);
+    document.addEventListener('visibilitychange',addOptics);
+    addOptics();
   });
 
   function initNavigationPrefetch() {
@@ -378,7 +369,7 @@ import { reduced, tween, cancelMotion, presentation, afterPagePresentation, init
     }
     const onIntent = event => warm(event.target.closest?.('a[href]'));
     for (const type of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(type, onIntent, { passive: true });
-    const next = $('.hero-actions a,.page-onward a');
+    const next = $('.project-links a,.page-onward a');
     if (next) window.setTimeout(() => warm(next), 1200);
   }
 })();
