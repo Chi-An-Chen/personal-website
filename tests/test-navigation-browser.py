@@ -102,7 +102,23 @@ def check_flows(page, origin, locale):
 
     page.goto(f"{origin}{locale}/about/#credentials")
     expect(page.locator(".quote-bookmark blockquote")).to_have_text("One must imagine Sisyphus happy.")
+    expect(page.locator(".quote-bookmark em")).to_have_text("happy.")
     expect(page.locator(".quote-bookmark cite")).to_have_text("The Myth of Sisyphus")
+    portrait = page.locator(".portrait-toggle")
+    expect(portrait).to_have_attribute("aria-pressed", "false")
+    expect(portrait).to_be_visible()
+    portrait.press("Space")
+    expect(portrait).to_have_attribute("aria-pressed", "true")
+    portrait.press("ArrowRight")
+    expect(portrait).to_have_attribute("aria-pressed", "false")
+    portrait.click()
+    expect(portrait).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#period-journey")).to_have_attribute("d")
+    pause = page.locator(".ascent-control")
+    pause.press("Enter")
+    expect(page.locator(".ascent-dot")).to_have_css("animation-play-state", "paused")
+    pause.press("Enter")
+    expect(page.locator(".ascent-dot")).to_have_css("animation-play-state", "running")
     for section in page.locator("details.credentials").all():
         summary = section.locator("summary")
         summary.press("Enter")
@@ -129,12 +145,12 @@ def check_flows(page, origin, locale):
 if __name__ == "__main__":
     origin = (sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:4173").rstrip("/")
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel="chrome", chromium_sandbox=True)
         for width, height in [(390, 844), (1440, 900)]:
+            browser = playwright.chromium.launch(channel="chrome", chromium_sandbox=True)
             for locale in ["", "/zh"]:
                 context = browser.new_context(viewport={"width": width, "height": height},
                                               has_touch=width == 390, is_mobile=width == 390)
                 check_flows(context.new_page(), origin, locale)
                 context.close()
-                print(f"{width}px {locale or '/en'}: projects, languages, papers, awards, courses, roles and résumé passed")
-        browser.close()
+                print(f"{width}px {locale or '/en'}: projects, languages, papers, awards, portrait, quote, courses, roles and résumé passed")
+            browser.close()

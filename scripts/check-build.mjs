@@ -63,7 +63,13 @@ for (const file of files.filter((f) => f.endsWith(".html"))) {
     assert.equal((html.match(/rel="alternate"/g) || []).length, 2);
     assert.equal(html.includes('id="opening"'), ["", "zh/"].includes(route));
     if (route.endsWith("about/")) {
-      assert(html.includes("One must imagine Sisyphus happy."), file);
+      const quote = html.match(/<blockquote>(.+?)<\/blockquote>/)?.[1] ?? "";
+      assert.equal(quote.replace(/<[^>]*>/g, ""), "One must imagine Sisyphus happy.", file);
+      assert(quote.includes('<em>happy<span class="quote-period">.</span></em>'), file);
+      for (const art of ["painted", "sketch"]) {
+        assert(html.includes(`chi-an-chen-${art}-small.webp 396w`), file);
+        assert(html.includes(`chi-an-chen-${art}.webp 720w`), file);
+      }
       assert(html.includes("Albert Camus, <cite>The Myth of Sisyphus</cite>"), file);
       for (const id of ["education", "credentials", "nvidia-dli"])
         assert(ids.includes(id), file + " #" + id);

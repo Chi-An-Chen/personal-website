@@ -64,21 +64,24 @@ function credentialList(c, courses, zh) {
 
 function camusQuote(zh) {
   return `<figure class="quote-bookmark" lang="en">
+    <blockquote>One must imagine <br>Sisyphus <em>happy<span class="quote-period">.</span></em></blockquote>
     <div class="quote-arc">
       <svg viewBox="0 0 580 160" aria-hidden="true" fill="none">
         <defs>
           <linearGradient id="ascent-light">
             <stop stop-color="#367aff" stop-opacity="0"/><stop offset=".3" stop-color="#67bfff"/>
-            <stop offset=".57" stop-color="#d7efff"/><stop offset=".8" stop-color="#baa6ff"/>
+            <stop offset=".57" stop-color="#d7efff"/><stop offset=".8" stop-color="currentColor"/>
             <stop offset="1" stop-color="#a78bff" stop-opacity="0"/>
           </linearGradient>
-          <path id="ascent" d="M8 134C156 134 210 27 346 27S434 131 572 131" pathLength="100"/>
+          <path id="ascent" d="M8 134C156 134 210 27 346 27S434 131 572 131"/>
+          <path id="period-journey" pathLength="100"/>
         </defs>
         <g stroke="url(#ascent-light)">
           ${Array.from({ length: 7 }, (_, i) => `<path opacity=".27" d="M8 ${86 + i * 7}C169 154 ${225 + i * 3} ${27 + i * 4} 346 27S457 ${79 + i * 9} 572 ${144 - i * 5}"/>`).join("")}
           <use href="#ascent" stroke-width="1.8"/>
         </g>
-        <use class="ascent-dot" href="#ascent" stroke="#fcfdff" stroke-width="12" stroke-linecap="round"/>
+        <use class="ascent-trace" href="#period-journey" stroke="currentColor" stroke-opacity=".32"/>
+        <use class="ascent-dot" href="#period-journey" stroke="#fcfdff" stroke-linecap="round"/>
       </svg>
       <button hidden type="button" class="ascent-control glass" lang="${zh ? "zh-Hant" : "en"}"
         data-pause="${zh ? "暫停引言動畫" : "Pause quote animation"}"
@@ -89,9 +92,29 @@ function camusQuote(zh) {
         </svg>
       </button>
     </div>
-    <blockquote>One must imagine Sisyphus happy.</blockquote>
-    <figcaption>- Albert Camus, <cite>The Myth of Sisyphus</cite></figcaption>
+    <figcaption>— Albert Camus, <cite>The Myth of Sisyphus</cite></figcaption>
   </figure>`;
+}
+
+function portrait({ asset, c, l }) {
+  const zh = l === "zh";
+  const image = (art, alt, priority) => `<img src="${asset}chi-an-chen-${art}.webp"
+    srcset="${asset}chi-an-chen-${art}-small.webp 396w, ${asset}chi-an-chen-${art}.webp 720w"
+    sizes="(max-width: 720px) 36vw, (max-width: 1440px) 30vw, 412px"
+    width="720" height="960" draggable="false" alt="${esc(alt)}" fetchpriority="${priority}">`;
+  return `<div class="about-portrait" data-reveal>
+    ${image("painted", c.portrait, "high")}
+    <button class="portrait-toggle" type="button" hidden aria-pressed="false"
+      aria-label="${zh ? "手繪素描" : "Pencil sketch"}" aria-describedby="portrait-hint">
+      ${image("sketch", "", "low")}
+      <span class="portrait-handle glass" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 7-5 5 5 5m6-10 5 5-5 5"/>
+        </svg>
+      </span>
+    </button>
+    <span hidden id="portrait-hint">${zh ? "輕點或左右拖曳，在彩繪與手繪素描之間切換。" : "Tap or drag horizontally to switch between the painting and the pencil sketch."}</span>
+  </div>`;
 }
 
 export function aboutPage({ l, c, path, asset }) {
@@ -99,12 +122,7 @@ export function aboutPage({ l, c, path, asset }) {
   return `<section id="about" class="about-section" aria-labelledby="profile-name">
     <div class="about-layout page-intro section-shell" id="top">
       <h1 id="profile-name">${esc(c.name)}${zh ? '<span lang="en">Chi-An Chen</span>' : ""}</h1>
-      <div class="about-portrait" data-reveal>
-        <img src="${asset}chi-an-chen-painted.webp"
-          srcset="${asset}chi-an-chen-painted-small.webp 396w, ${asset}chi-an-chen-painted.webp 720w"
-          sizes="(max-width: 720px) 31vw, (max-width: 1280px) 32vw, 410px"
-          width="720" height="960" alt="${esc(c.portrait)}" fetchpriority="high">
-      </div>
+      ${portrait({ asset, c, l })}
       <div class="about-copy">
         <p>${esc(c.aboutText)}</p>
         <p>${esc(c.aboutText2)}</p>

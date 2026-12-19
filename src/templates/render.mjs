@@ -17,6 +17,7 @@ const styles = {
   about: ["recognition"],
   achievements: ["recognition"],
 };
+const styleVersions = { home: 26, recognition: 27 };
 
 export function renderPage(l, key, base, origin) {
   const c = copy[l];
@@ -96,9 +97,9 @@ export function renderPage(l, key, base, origin) {
       <link rel="alternate" hreflang="en" href="${origin}${pagePath(key, "en")}">
       <link rel="icon" href="${asset}favicon.svg?v=25" type="image/svg+xml">
       ${key === "home" ? bootstrap : ""}
-      ${css.map(name => `<link rel="stylesheet" href="${asset}${name}.css?v=${name === "home" ? 26 : 25}">`).join("")}
+      ${css.map(name => `<link rel="stylesheet" href="${asset}${name}.css?v=${styleVersions[name] ?? 25}">`).join("")}
       ${modules.map(name => `<link rel="modulepreload" href="${asset}${name}.js?v=25">`).join("")}
-      <script type="module" src="${asset}app.js?v=26"></script>
+      <script type="module" src="${asset}app.js?v=27"></script>
       ${key === "home" ? `<script type="module" src="${asset}home.js?v=25"></script>` : ""}`,
     ui: JSON.stringify({
       projects: zh ? "個專案" : "projects",

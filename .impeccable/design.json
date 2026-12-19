@@ -355,12 +355,17 @@
       {
         "name": "portrait-wipe",
         "value": "950ms",
-        "purpose": "Reveal the existing portrait through a vertical crop."
+        "purpose": "Reveal the painting through a vertical crop."
+      },
+      {
+        "name": "portrait-switch",
+        "value": "720ms",
+        "purpose": "Slide between the painting and pencil sketch, following the pointer directly during a drag."
       },
       {
         "name": "quote-ascent",
         "value": "8s",
-        "purpose": "Move the point along the quotation arc while visible and playing."
+        "purpose": "Carry the period from happy to the crest and back while the quotation is visible and playing."
       },
       {
         "name": "citation-feedback",

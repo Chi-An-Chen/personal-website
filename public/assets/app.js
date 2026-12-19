@@ -329,7 +329,7 @@ import { tween, cancelMotion, presentation, afterPagePresentation, initDisclosur
   initDisclosures();
   initReadingPosition();
   if (['about','achievements'].includes(document.body.dataset.page)) {
-    import('./recognition.js?v=25').then(m=>m.initRecognition());
+    import('./recognition.js?v=27').then(m=>m.initRecognition());
   }
   presented.then(() => {
     hasPresented = true;

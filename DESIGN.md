@@ -201,7 +201,9 @@ The switch accepts taps, clicks, horizontal drags, arrow keys, Home and End. Its
 
 **Reading and credentials.** A moving point follows the current role. The résumé index tracks the current section. For roles and credentials, rotate the plus 45° on expansion. Fan the eight strokes of each credential symbol apart as its list opens. Keep professional credentials and course completions separate.
 
-**Portrait and quotation.** Reveal the portrait with a brief vertical wipe. The two raster assets are unchanged versions of the existing portfolio portrait, [396 × 528](public/assets/chi-an-chen-painted-small.webp) and [720 × 960](public/assets/chi-an-chen-painted.webp). Beside the quotation, a point climbs and falls along an eight-second arc with its own pause and play control.
+**Portrait and quotation.** The [painting](public/assets/chi-an-chen-painted.webp) enters with a vertical wipe. A tap, horizontal drag or keyboard action reveals the [pencil sketch](public/assets/chi-an-chen-sketch.webp). Crop the two illustrations at opposite edges to keep the eyes aligned. Preserve the painting as the default if the sketch is unavailable.
+
+The opening quotation mark and italic *happy.* pick up lilac from the painting or ice blue from the sketch. The period climbs to the crest and returns to the baseline over eight seconds. The curve sits beside the text on wide screens and above the credit on narrow screens. Keep pause and play within reach.
 
 ## Do's and Don'ts
 

@@ -36,7 +36,7 @@ export const copy = {
     ],
     credentialSub: "專業與廠商認證",
     top: "回到頂端",
-    portrait: "陳麒安穿著學位服的彩繪肖像",
+    portrait: "陳麒安穿著學位服的肖像",
   },
   en: {
     lang: "en",
@@ -82,7 +82,7 @@ export const copy = {
     ],
     credentialSub: "Professional & vendor credentials",
     top: "Back to top",
-    portrait: "Painted portrait of Chi-An Chen in graduation attire",
+    portrait: "Portrait of Chi-An Chen in graduation attire",
   },
 };
 

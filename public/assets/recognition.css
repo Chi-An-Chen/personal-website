@@ -377,34 +377,137 @@ body:not(.interactive) :is(.publication-toolbar, .pub-actions .copy-citation) { 
 .about-copy .recognition-jumps { margin-block-start: clamp(22px, 2vw, 36px); }
 .about-portrait {
   grid-area: 1 / 2 / -1 / 3;
+  position: relative;
   width: 100%;
-  overflow: hidden;
+  /* Trim opposite edges so the eyes align, without stretching either drawing. */
+  aspect-ratio: 3 / 3.95;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.about-portrait img { width: 100%; height: auto; display: block; }
-.about-portrait.is-reached img { animation: portrait-wipe .95s var(--ease) both; }
+.about-portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+}
+.about-portrait.is-reached { animation: portrait-wipe .95s var(--ease); }
 @keyframes portrait-wipe {
   from { clip-path: inset(4% 0 10%); }
   to { clip-path: inset(0); }
 }
+.portrait-toggle {
+  --cut: 100%;
+  --edge: clamp(21px, 3vw, 36px);
+  --slide: .72s cubic-bezier(.4,0,.15,1);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+}
+.portrait-toggle[aria-pressed="true"] { --cut: 0%; }
+.portrait-toggle img {
+  object-position: center bottom;
+  clip-path: inset(0 0 0 var(--cut));
+  transition: clip-path var(--slide);
+}
+.portrait-toggle::after {
+  content: "";
+  position: absolute;
+  left: var(--cut);
+  inset-block: 0;
+  width: 1px;
+  background: #e5f5ffcc;
+  opacity: 0;
+  transition: left var(--slide), opacity .28s;
+}
+.portrait-toggle .portrait-handle {
+  --tint: #08142cb8;
+  position: absolute;
+  z-index: 1;
+  top: 68%;
+  left: clamp(var(--edge), var(--cut), 100% - var(--edge));
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: clamp(28px, 3.3vw, 38px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transition: left var(--slide), scale .35s var(--ease);
+  pointer-events: none;
+}
+.portrait-handle svg { width: 59%; }
+.portrait-toggle:is(:hover,:focus-visible) .portrait-handle { scale: 1.1; }
+.portrait-toggle[data-dragging] { --slide: 0s; }
+.portrait-toggle[data-dragging]::after { opacity: 1; }
+.portrait-toggle[data-dragging] .portrait-handle { scale: .84; }
+.portrait-toggle:focus-visible { outline-offset: 4px; }
+body:has(.portrait-toggle:is(:hover,:active)) .global-glow { opacity: 0; }
 
-/* A single period climbs the line, hangs just short of the crest and falls. */
+/* The punctuation borrows its ink from the active portrait. */
 .quote-bookmark {
+  --quote-ink: #e0b4fb;
+  --indent: clamp(42px, 5.8vw, 82px);
   display: grid;
   align-items: center;
-  grid-template-columns: 1fr 44%;
+  grid-template-columns: 1fr 42%;
   grid-template-rows: auto auto;
   column-gap: 6%;
-  row-gap: 18px;
+  row-gap: clamp(16px, 1.8vw, 26px);
   margin: clamp(84px, 8.5vw, 136px) 0;
 }
+.about-section:has(.portrait-toggle[aria-pressed="true"]) .quote-bookmark { --quote-ink: #9dceff; }
 .quote-bookmark blockquote {
-  margin: 0;
-  max-width: 16ch;
-  font: 400 clamp(2.63rem, 4.28vw, 4.15rem)/1.09 var(--serif);
+  position: relative;
+  padding-inline-start: var(--indent);
+  font: 400 clamp(1.95rem, 4.28vw, 4rem)/1.12 var(--serif);
   letter-spacing: -.026em;
   text-wrap: balance;
 }
+.quote-bookmark blockquote::before,
+.quote-bookmark blockquote::after,
+.quote-bookmark em,
+.quote-arc > svg {
+  color: var(--quote-ink);
+  transition: color .55s;
+}
+.quote-bookmark blockquote::before {
+  content: "“";
+  content: "“" / "";
+  position: absolute;
+  inset: -.13em auto auto -.03em;
+  font-size: 1.96em;
+  line-height: 1;
+}
+.quote-bookmark blockquote::after {
+  content: "”";
+  content: "”" / "";
+  margin-inline-start: .09em;
+}
+.quote-bookmark em {
+  position: relative;
+  font-style: italic;
+  white-space: nowrap;
+}
+.quote-bookmark em::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -.06em -2%;
+  height: .052em;
+  background: currentColor;
+  border-radius: 100% 17% 80% 44% / 60% 80% 20% 40%;
+  opacity: .74;
+  transform: rotate(-2deg);
+}
+.quote-period { display: inline-block; }
+.quote-bookmark[data-rolling]:has(.quote-arc:not([data-paused])) .quote-period { color: transparent; }
 .quote-bookmark figcaption {
+  padding-inline-start: var(--indent);
   font-size: clamp(1rem, 1.3vw, 1.2rem);
   line-height: 1.6;
   color: var(--muted);
@@ -418,20 +521,21 @@ body:not(.interactive) :is(.publication-toolbar, .pub-actions .copy-citation) { 
   min-width: 0;
 }
 .quote-arc > svg { width: 100%; min-width: 0; overflow: visible; }
-.ascent-dot {
-  stroke-dasharray: .01 100;
-  stroke-dashoffset: -43;
-  filter: drop-shadow(0 0 7px #619ffe) drop-shadow(0 0 17px #387dff);
-  animation: ascent-journey 8s linear -2.8s infinite paused;
+.ascent-trace, .ascent-dot { animation: ascent-journey 8s linear infinite paused; }
+.ascent-trace {
+  --start: 100;
+  --crest: 0;
+  stroke-dasharray: 100;
 }
-.quote-arc[data-in-view]:not([data-paused]) .ascent-dot { animation-play-state: running; }
+.ascent-dot {
+  stroke-dasharray: .01 101;
+  filter: drop-shadow(0 0 5px currentColor);
+}
+.quote-bookmark[data-in-view] .quote-arc:not([data-paused]) :is(.ascent-dot, .ascent-trace) { animation-play-state: running; }
 @keyframes ascent-journey {
-  0% { stroke-dashoffset: 0; opacity: 0; animation-timing-function: ease-in; }
-  6% { opacity: 1; }
-  14% { stroke-dashoffset: -10; animation-timing-function: cubic-bezier(.15, .4, .5, 1); }
-  67% { stroke-dashoffset: -58; animation-timing-function: cubic-bezier(.54, .03, .69, .8); }
-  88% { opacity: 1; }
-  96%, 100% { stroke-dashoffset: -100; opacity: 0; }
+  0%, 14% { stroke-dashoffset: var(--start, 0); animation-timing-function: cubic-bezier(.32, .03, .32, 1); }
+  64%, 68% { stroke-dashoffset: var(--crest, -99.98); animation-timing-function: cubic-bezier(.61, 0, .74, .93); }
+  90%, 100% { stroke-dashoffset: var(--start, 0); }
 }
 .ascent-control:not([hidden]) {
   display: grid;
@@ -622,7 +726,7 @@ body:not(.interactive) :is(.publication-toolbar, .pub-actions .copy-citation) { 
   .research-records .research-status { line-height: 1.35; }
 
   .about-layout {
-    grid-template-columns: 1fr minmax(90px, 33%);
+    grid-template-columns: minmax(0, 1fr) 41%;
     grid-template-rows: auto auto;
     gap: clamp(24px, 5vw, 40px) 6%;
   }
@@ -632,13 +736,18 @@ body:not(.interactive) :is(.publication-toolbar, .pub-actions .copy-citation) { 
   .about-copy { grid-area: 2 / 1 / 3 / -1; margin: 0; }
   .about-copy p { font-size: 1.045rem; }
   .quote-bookmark {
+    --indent: clamp(31px, 10vw, 53px);
     margin-block: clamp(60px, 12vw, 90px);
     grid-template-columns: 1fr;
     grid-template-rows: auto auto auto;
     row-gap: 12px;
   }
-  .quote-bookmark blockquote { font-size: clamp(2.26rem, 10vw, 3.1rem); }
-  .quote-arc { grid-area: 3 / 1 / 4 / 2; gap: 10px; margin: 14px 0 0; }
+  .quote-bookmark blockquote { font-size: clamp(1.88rem, 9.7vw, 3.1rem); }
+  .quote-arc { grid-area: 2 / 1 / 3 / 2; gap: 10px; margin: 12px 0 0; }
+  .quote-bookmark figcaption {
+    font-size: clamp(.92rem, 4.1vw, 1rem);
+    padding-inline-start: clamp(0px, 100% - 18.25em, var(--indent));
+  }
   .education-section { display: block; }
   .education-section p { margin-top: 8px; }
   .education-list { margin-block-start: 28px; }
@@ -659,5 +768,4 @@ body:not(.interactive) :is(.publication-toolbar, .pub-actions .copy-citation) { 
   .pub-actions button { padding-inline: 11px; }
   .publication-toolbar .search-field { padding-inline: 12px; gap: 7px; }
   .recognition-jumps { gap: 14px; }
-  .quote-bookmark figcaption { font-size: .95rem; }
 }
