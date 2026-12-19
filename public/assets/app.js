@@ -369,7 +369,7 @@ import { tween, cancelMotion, presentation, afterPagePresentation, initDisclosur
     }
     const onIntent = event => warm(event.target.closest?.('a[href]'));
     for (const type of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(type, onIntent, { passive: true });
-    const next = $('.project-links a,.page-onward a');
+    const next = $('.question-index header a,.page-onward a');
     if (next) window.setTimeout(() => warm(next), 1200);
   }
 })();

@@ -54,19 +54,21 @@ export function homePage({l, path, t}) {
       </div>
       <div id="profiles" class="profiles" aria-live="polite" aria-atomic="true">
         <div id="research" class="profile">
-          <p>${zh ? '我研究小型 AI 模型如何看懂影像，<span class="break-here">以及它們何時能修正推理錯誤。</span>' : 'I study how small AI models read images <wbr>and when they can correct a mistake.'}</p>
-          <div class="project-links"><a class="text-link" href="${project("crop")}">CROP ${external}</a><a class="text-link" href="${project("veritool")}">VeriTool ${external}</a></div>
+          <p>${zh
+            ? '<span class="profile-lead">我設計實驗，</span>探究 <em>AI 如何運作。</em>'
+            : '<span class="profile-lead">I design experiments</span> to understand <em>how AI works.</em>'}</p>
         </div>
         <div id="engineering" class="profile" hidden>
-          <p>${zh ? '我把文件檢索和資料庫查詢<span class="break-here">整合進升學問答系統。</span>' : 'I connected search and SQL queries <wbr>in an admissions Q&amp;A service.'}</p>
-          <div class="project-links"><a class="text-link" href="${project("retrieval")}">${zh ? "看升學查詢系統" : "Explore Connected answers"} ${arrow}</a></div>
+          <p>${zh
+            ? '<span class="profile-lead">我從<em>人們的工作方式</em>出發，</span>設計 AI 系統。'
+            : '<span class="profile-lead">I build AI systems</span> around <em>how people work.</em>'}</p>
         </div>
       </div>
     </div>
     <canvas class="hero-wave" aria-hidden="true"></canvas>
     <div class="hero-foot">
       <p><a href="${path}about/"><span class="wide-copy">${zh ? "國立宜蘭大學資工碩士生" : "M.S. student at National Ilan University"}</span><span class="short-copy">${zh ? "宜蘭大學資工碩士生" : "M.S. student at NIU"}</span></a><span class="divider">·</span><a href="${path}experience/#role-papago">${zh ? "PAPAGO! 研發實習生" : "R&amp;D intern at PAPAGO!"}</a></p>
-      <a class="index-down" href="#exhibition-title">${zh ? `全部 ${projects.length} 個專案` : `All ${projects.length} projects`} ${arrow}</a>
+      <a class="index-down" href="#exhibition-title" aria-label="${zh ? "往下看我在探索的問題" : "Scroll to questions I’ve explored"}">${arrow}</a>
     </div>
   </section>
   <section class="section-shell question-index" aria-labelledby="exhibition-title">

@@ -35,6 +35,19 @@ for (const locale of ['', 'zh/']) {
   assert.ok(html.includes('class="period"'));
   assert.ok(html.includes('class="hyphen-knob"'));
   assert.ok(html.includes('class="replay-intro"'));
+  const hero = html.match(/<section class="hero"[^>]*>(.*?)<\/section>/s)[1];
+  const statements = [...hero.matchAll(/class="profile"[^>]*>\s*<p>(.*?)<\/p>/gs)]
+    .map(([, line]) => line.replace(/<[^>]*>/g, ''));
+  assert.deepEqual(statements, locale ? [
+    '我設計實驗，探究 AI 如何運作。',
+    '我從人們的工作方式出發，設計 AI 系統。',
+  ] : [
+    'I design experiments to understand how AI works.',
+    'I build AI systems around how people work.',
+  ]);
+  assert.doesNotMatch(hero, /project-links|#detail-|All 5 projects|全部 5 個專案/);
+  assert.match(hero, /class="index-down" href="#exhibition-title" aria-label="[^"]+"/);
+  assert.equal((html.match(/href="[^"]*work\/#detail-/g) || []).length, 5);
   for (const page of ['experience','achievements','work','about','resume']) {
     const source = fs.readFileSync(`dist/${locale}${page}/index.html`, 'utf8');
     assert.ok(!source.includes('id="opening"'));
